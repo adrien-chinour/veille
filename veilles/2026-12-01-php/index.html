@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veille PHP 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a tech watch article, read on its own, calm and dense
+   IDEA a technical journal page: one reading column, full-width infographics, margin notes
+   PICTURE the year's timeline at true time scale, three lanes (releases, RFC votes, security)
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for releases and accent, red #d7263d for security only; night #0d0e18
+   TYPE Spectral 500 headings + Spectral body, Inter for figures, captions and infographics
+   LAYOUT title and lede up to 760px, full-width timeline below, key figures in one ruled row; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e7ef);--mute:light-dark(#5b5d68,#9c9eb0);--rule:light-dark(#e3e3ea,#262838);--acc:light-dark(#1d2bd8,#8a93ff);--sec:light-dark(#d7263d,#ff6b7c);--tint:light-dark(#f2f3fd,#151733);--soft:light-dark(#b9befa,#3b4290)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Spectral,Georgia,serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.sans,.fig,.figs,.note,.meta,table,.votes,.gantt{font-family:Inter,system-ui,sans-serif}
+.meta{font-size:14px;color:var(--mute);margin:0 0 14px}
+.meta b{color:var(--acc);font-weight:600}
+h1{font-weight:500;font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:40em;margin:0}
+h2{font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+h3{font:600 16px/1.4 Inter,system-ui,sans-serif;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--acc);text-underline-offset:3px}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--tint);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--tint);padding:12px 14px;border-radius:3px;overflow-x:auto;margin:8px 0 16px}
+sup a{font:600 12px Inter,sans-serif;text-decoration:none;margin-left:1px}
+.fig{position:relative;height:300px;margin-top:28px;border-top:1px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px}
+.cap{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--mute);margin:8px 0 0;max-width:46em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:26px}
+.figs div{padding:16px 18px 16px 0}
+.figs div+div{border-left:1px solid var(--rule);padding-left:18px}
+.figs b{display:block;font-weight:600;font-size:clamp(30px,3.6vw,40px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs .s b{color:var(--sec)}
+.figs span{font-size:14px;line-height:1.35;display:block;margin-top:6px;color:var(--mute)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 56px;border-top:1px solid var(--rule)}
+@media(min-width:1000px){.sec{grid-template-columns:minmax(0,680px) minmax(0,280px);justify-content:space-between}}
+.note{font-size:14px;line-height:1.5;border-left:2px solid var(--acc);padding:2px 0 2px 14px;align-self:start;margin-top:6px}
+.note.s{border-color:var(--sec)}
+.note b{display:block;margin-bottom:4px}
+.do{list-style:none;padding:0;margin:8px 0 0}
+.do li{padding:10px 0 10px 30px;border-bottom:1px solid var(--rule);position:relative}
+.do li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:12px;border:2px solid var(--acc);border-radius:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 16px}
+th{text-align:left;font-weight:600;border-bottom:1px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 32px;font-size:15px}
+.cols ul{margin:0 0 12px;padding-left:18px}
+.gantt{margin:14px 0 8px;font-size:14px}
+.gr{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.gr b{font-weight:600;font-variant-numeric:tabular-nums}
+.track{position:relative;height:18px}
+.track i{position:absolute;top:0;bottom:0;border-radius:1px}
+.track .a{background:var(--acc)}
+.track .s{background:var(--soft)}
+.track .now{position:absolute;top:-8px;bottom:-8px;width:0;border-left:2px solid var(--sec)}
+.gx{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;color:var(--mute);font-size:13px;padding-top:4px}
+.gx div{position:relative;height:18px}
+.gx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:6px 0 16px}
+.key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:1px}
+.votes{margin:12px 0 8px;font-size:14px}
+.v{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.bar{position:relative;display:flex;height:12px;background:var(--rule);border-radius:1px}
+.bar i{display:block;height:100%}
+.bar .y{background:var(--acc)}.bar .n{background:var(--sec)}.bar .ab{background:var(--soft)}
+.bar .t{position:absolute;top:-5px;bottom:-5px;left:66.67%;border-left:2px dashed var(--ink)}
+.v em{font-style:normal;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v em.r{color:var(--sec)}
+.src{font:14px/1.5 Inter,system-ui,sans-serif;padding-left:22px;margin:6px 0 0}
+.src li{margin-bottom:5px;overflow-wrap:anywhere}
+.back{font:14px Inter,system-ui,sans-serif;padding-block:16px 0}
+.back a{color:var(--mute)}
+@media(max-width:700px){.v{grid-template-columns:minmax(0,1fr) auto}.v .bar{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.figs div+div{border-left:0;padding-left:0}.figs div{border-bottom:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<nav class="band back"><a href="https://adrien-chinour.github.io/veille/">Toutes les veilles</a></nav>
+<header class="band"><div class="wrap">
+  <p class="meta"><b>Veille</b> PHP, de janvier à décembre 2026. Rédigée le 1er décembre 2026.</p>
+  <h1>PHP 8.6 sort au terme d'une année de failles critiques</h1>
+  <p class="lede">PHP 8.6 est disponible depuis le 19 novembre, avec l'application partielle de fonctions et une API de polling native. L'année a aussi vu deux failles d'exécution de code à distance en octobre, une release de novembre qui corrige 18 CVE et le passage de la licence à la BSD-3-Clause.</p>
+  <div class="fig" id="tl" role="img" aria-label="Frise de janvier à décembre 2026 : versions de PHP, votes de RFC et releases de sécurité"></div>
+  <p class="cap">En haut, les étapes de PHP 8.6 et, en petit, les douze releases correctives mensuelles. Au milieu, les votes de RFC marquants (losange vide : rejetée). En rouge, les releases de sécurité.<sup><a href="#s4">4</a></sup></p>
+  <div class="figs">
+    <div><b>8.6.0</b><span>dernière version, 19 nov. 2026<sup><a href="#s3">3</a></sup></span></div>
+    <div class="s"><b>9,2</b><span>score CVSS v4 des deux RCE d'octobre<sup><a href="#s14">14</a></sup></span></div>
+    <div class="s"><b>18</b><span>CVE corrigées par PHP 8.5.13 en novembre<sup><a href="#s17">17</a></sup></span></div>
+    <div><b>28</b><span>RFC implémentées dans PHP 8.6, contre 25 pour 8.5<sup><a href="#s7">7</a></sup></span></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Ce qu'il faut faire sur un projet existant</h2>
+    <ul class="do">
+      <li>Passer sur 8.5.13, 8.4.28, 8.3.37 ou 8.2.36, publiées le 19 novembre : la release est classée critique.<sup><a href="#s4">4</a>,<a href="#s17">17</a></sup></li>
+      <li>Planifier la sortie de PHP 8.2, en fin de vie le 31 décembre 2026. PHP 8.1 l'est depuis fin 2025.<sup><a href="#s1">1</a>,<a href="#s25">25</a></sup></li>
+      <li>Avant de passer à 8.6, tester les sessions : <code>use_strict_mode</code> et <code>cookie_httponly</code> sont activés par défaut, avec <code>cookie_samesite=Lax</code>.<sup><a href="#s5">5</a></sup></li>
+      <li>Avec Composer 2.10, l'installation ne retombe plus seule sur les sources ; la 2.11 ajoute un délai de prudence sur les versions tout juste publiées.<sup><a href="#s22">22</a>,<a href="#s23">23</a></sup></li>
+    </ul>
+  </div>
+  <aside class="note s"><b>Pourquoi c'est urgent</b>Les RCE d'octobre ont été démontrées sur Apache mod_php en configuration par défaut et confirmées sur PHP-FPM. Les identifiants avaient fuité, la release a été avancée d'un jour.<sup><a href="#s15">15</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Cinq branches maintenues, une de moins au 1er janvier</h2>
+    <p>Chaque branche a deux ans de support actif puis deux ans de correctifs de sécurité. Le trait rouge marque le 1er décembre 2026.<sup><a href="#s1">1</a></sup></p>
+    <div class="gantt" id="gantt"></div>
+    <div class="key"><span><i style="background:var(--acc)"></i>Support actif</span><span><i style="background:var(--soft)"></i>Sécurité seule</span></div>
+  </div>
+  <aside class="note"><b>Point de départ</b>PHP 8.5, sorti le 20 novembre 2025, a apporté l'extension URI, l'opérateur pipe <code>|&gt;</code>, <code>clone</code> avec modifications et <code>#[\NoDiscard]</code>.<sup><a href="#s6">6</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>PHP 8.6 rend les callables partiels et l'asynchrone natifs</h2>
+    <p>La version du 19 novembre est présentée comme une mise à jour majeure du langage.<sup><a href="#s5">5</a></sup></p>
+    <h3>Application partielle de fonctions</h3>
+    <p>Le placeholder <code>?</code> fige une partie des arguments et renvoie une closure. La RFC a été acceptée à 33 voix contre 0.<sup><a href="#s8">8</a></sup></p>
+<pre>$isRecent = version_compare(?, '8.6', '&gt;=');
+$isRecent(PHP_VERSION); // bool</pre>
+    <h3>Les autres ajouts</h3>
+    <p><code>Io\Poll</code> expose epoll et kqueue, pour ReactPHP et AMPHP. <code>\Time\Duration</code> représente une durée, <code>clamp()</code> borne une valeur (RFC acceptée à 23 contre 3<sup><a href="#s9">9</a></sup>), l'enum <code>SortDirection</code> remplace les constantes de tri. Les propriétés <code>readonly</code> acceptent une valeur par défaut. Sodium gagne le chiffrement post-quantique ML-KEM-768 et X-Wing.</p>
+    <p>La page de version ne donne aucun chiffre de performance : elle cite <code>array_map()</code> compilé en boucle, <code>printf()</code> et l'encodage JSON plus rapides, et le cache des closures sans état.</p>
+    <h3>Ce qui peut casser</h3>
+    <div class="cols">
+      <ul><li>Nouveaux défauts de session</li><li><code>trim()</code> retire aussi <code>\f</code></li><li><code>fclose()</code>, <code>copy()</code>, <code>file_put_contents()</code> renvoient <code>false</code> si le flush échoue</li><li><code>ValueError</code> sur de nombreuses fonctions</li></ul>
+      <ul><li>Dépréciés : <code>return</code> dans <code>finally</code>, <code>let</code> et <code>is</code> comme noms</li><li>Fonctions <code>mb_ereg*</code>, <code>is_double()</code>, <code>is_long()</code>, <code>is_integer()</code>, <code>doubleval()</code></li><li><code>spl_object_hash()</code>, <code>strcoll()</code>, 3e argument de <code>define()</code></li></ul>
+    </div>
+  </div>
+  <aside class="note"><b>Et ensuite</b>PHP 8.7 a déjà deux RFC implémentées. Plusieurs suppressions sont votées pour PHP 9.0, sans date de sortie.<sup><a href="#s7">7</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Des votes nets, sauf sur les génériques</h2>
+    <p>Une RFC passe avec deux tiers des voix exprimées, abstentions exclues. La ligne pointillée marque ce seuil sur les votes pour et contre ; les abstentions sont entre parenthèses.<sup><a href="#s8">8</a>,<a href="#s10">10</a>,<a href="#s11">11</a>,<a href="#s12">12</a>,<a href="#s13">13</a></sup></p>
+    <div class="votes" id="votes"></div>
+    <p>La licence PHP et la licence Zend Engine sont remplacées par la BSD-3-Clause, pour « la prochaine PHP 8.x » ; la page de version de 8.6 n'en parle pas.<sup><a href="#s12">12</a></sup> Function Autoloading, l'opérateur d'assignation pipe et <code>__exists()</code> ont aussi été rejetés en 2026.<sup><a href="#s7">7</a></sup></p>
+  </div>
+  <aside class="note"><b>En vote au 1er décembre</b>Commentaires et virgules finales en JSON (opt-in), enums <code>Filter\Filter</code> et <code>Filter\Flag</code>, <code>grapheme_str_pad()</code>.<sup><a href="#s7">7</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>La sécurité devient un chantier financé</h2>
+    <p>La PHP Foundation compte 15 CVE publiées entre le 1er juillet et le 21 octobre, et plus de 100 rapports invalides ou en doublon. Elle a créé une Ecosystem Security Team en mai et lancé fin juillet un audit de sécurité avec Calif.<sup><a href="#s15">15</a>,<a href="#s19">19</a></sup></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Date</th><th>Ce qui est corrigé</th></tr></thead>
+      <tbody>
+        <tr><td class="n">21 oct.</td><td>CVE-2026-109618 et CVE-2026-109619, RCE à 9,2 ; correctifs aussi publiés pour 7.4, 8.0 et 8.1.<sup><a href="#s14">14</a></sup></td></tr>
+        <tr><td class="n">23 oct.</td><td>CVE-2026-115560 (progression d'upload de session) : désactiver <code>session.upload_progress.enabled</code> en attendant le 19 nov.<sup><a href="#s4">4</a></sup></td></tr>
+        <tr><td class="n">26 oct.</td><td>CVE-2026-111497 (Brotli) : builds Windows republiés.<sup><a href="#s4">4</a></sup></td></tr>
+        <tr><td class="n">19 nov.</td><td>18 CVE dans 8.5.13, dont du request smuggling dans PHP-FPM et plusieurs use-after-free du moteur.<sup><a href="#s17">17</a>,<a href="#s18">18</a></sup></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <aside class="note s"><b>Chiffres divergents</b>Des sites tiers annoncent 12 à 18 failles pour la release du 19 novembre. Le ChangeLog officiel en liste 18 pour 8.5.13 ; le détail par branche n'est pas vérifié.</aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>L'outillage se protège de la chaîne d'approvisionnement</h2>
+    <p><b>Composer 2.10</b> (28 mai) filtre nativement les paquets malveillants. <b>Composer 2.11</b> (29 oct.) retient les versions publiées trop récemment.<sup><a href="#s22">22</a>,<a href="#s23">23</a></sup> Packagist rend les versions immuables, vérifie l'intégrité des archives et publie un journal de transparence ; il dépasse 200 milliards d'installations.<sup><a href="#s23">23</a></sup></p>
+    <p><b>PIE 1.5</b> (7 oct.), l'installeur d'extensions de la PHP Foundation, installe plusieurs extensions à la fois et vérifie les attestations Sigstore.<sup><a href="#s21">21</a></sup> <b>PHPUnit 13</b> (6 févr.) exige PHP 8.4 et remplace <code>withConsecutive()</code>.<sup><a href="#s24">24</a></sup></p>
+  </div>
+  <aside class="note"><b>PHP Foundation</b>Elizabeth Barron en devient directrice exécutive le 27 février. En 2025, 730 534 $ de dons ont financé 11 développeurs et environ 42 % des commits de php-src.<sup><a href="#s19">19</a>,<a href="#s20">20</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Sources</h2>
+    <ol class="src">
+      <li id="s1"><a href="https://www.php.net/supported-versions.php">Supported Versions</a>, php.net</li>
+      <li id="s2"><a href="https://www.php.net/releases/">Releases</a>, php.net</li>
+      <li id="s3"><a href="https://www.php.net/">Accueil</a>, php.net</li>
+      <li id="s4"><a href="https://www.php.net/archive/2026.php">News Archive 2026</a>, php.net</li>
+      <li id="s5"><a href="https://www.php.net/releases/8.6/en.php">PHP 8.6 Release</a>, 19 nov. 2026</li>
+      <li id="s6"><a href="https://www.php.net/releases/8.5/en.php">PHP 8.5 Release</a>, 20 nov. 2025</li>
+      <li id="s7"><a href="https://wiki.php.net/rfc">Index des RFC</a>, wiki.php.net</li>
+      <li id="s8"><a href="https://wiki.php.net/rfc/partial_function_application_v2">RFC Partial Function Application v2</a></li>
+      <li id="s9"><a href="https://wiki.php.net/rfc/clamp_v2">RFC clamp v2</a></li>
+      <li id="s10"><a href="https://wiki.php.net/rfc/poll_api">RFC Polling API</a></li>
+      <li id="s11"><a href="https://wiki.php.net/rfc/deprecations_php_8_6">RFC Deprecations for PHP 8.6</a></li>
+      <li id="s12"><a href="https://wiki.php.net/rfc/php_license_update">RFC PHP License Update</a></li>
+      <li id="s13"><a href="https://wiki.php.net/rfc/bound_erased_generic_types">RFC Bound-Erased Generic Types</a></li>
+      <li id="s14"><a href="https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w">GHSA-w8hw-w9fx-j79w</a>, php-src, 21 oct. 2026</li>
+      <li id="s15"><a href="https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/">Today's PHP Security Release</a>, PHP Foundation, 21 oct. 2026</li>
+      <li id="s16"><a href="https://www.php.net/archive/2026.php">Avis de sécurité du 21 oct.</a>, php.net</li>
+      <li id="s17"><a href="https://www.php.net/ChangeLog-8.php">ChangeLog PHP 8</a>, php.net</li>
+      <li id="s18"><a href="https://github.com/php/php-src/security/advisories">Security advisories</a>, php-src</li>
+      <li id="s19"><a href="https://thephp.foundation/blog/">Blog de la PHP Foundation</a></li>
+      <li id="s20"><a href="https://thephp.foundation/blog/2026/05/27/impact-and-transparency-report-2025/">Impact and Transparency Report 2025</a>, 27 mai 2026</li>
+      <li id="s21"><a href="https://thephp.foundation/blog/2026/10/07/pie-1-5-released/">PIE 1.5 Released</a>, 7 oct. 2026</li>
+      <li id="s22"><a href="https://getcomposer.org/changelog/2.10.0">Composer 2.10.0</a>, 28 mai 2026</li>
+      <li id="s23"><a href="https://blog.packagist.com/">Blog Packagist</a></li>
+      <li id="s24"><a href="https://phpunit.de/announcements/phpunit-13.html">PHPUnit 13</a>, 6 févr. 2026</li>
+      <li id="s25"><a href="https://www.php.net/eol.php">Unsupported Branches</a>, php.net</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const PATCHES=["2026-01-15","2026-02-12","2026-03-12","2026-04-09","2026-05-07","2026-06-04","2026-07-02","2026-07-30","2026-08-27","2026-09-24","2026-10-21","2026-11-19"];
+const EVENTS=[
+  ...PATCHES.map(d=>({lane:0,d,k:"q"})),
+  {lane:0,d:"2026-07-02",t:"alpha 1",k:"p"},
+  {lane:0,d:"2026-08-13",t:"bêta 1",k:"p",b:1},
+  {lane:0,d:"2026-09-24",t:"RC",k:"p"},
+  {lane:0,d:"2026-11-19",t:"8.6.0",k:"M"},
+  {lane:1,d:"2026-03-31",t:"Licence BSD",k:"o"},
+  {lane:1,d:"2026-06-03",t:"Polling API",k:"o"},
+  {lane:1,d:"2026-06-28",t:"Génériques",k:"x",b:1},
+  {lane:1,d:"2026-08-09",t:"Dépréciations 8.6",k:"o"},
+  ...["2026-05-07","2026-07-02","2026-07-30","2026-09-24","2026-10-21","2026-11-19"].map(d=>({lane:2,d,k:"s"}))
+];
+const LANES=["Versions","RFC","Sécurité"];
+const START=new Date("2026-01-01"),END=new Date("2026-12-01");
+const MONTHS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const BRANCHES=[
+  {v:"8.2",a:null,s:["2026-01-01","2026-12-31"]},
+  {v:"8.3",a:null,s:["2026-01-01","2027-12-31"]},
+  {v:"8.4",a:["2026-01-01","2026-12-31"],s:["2027-01-01","2028-12-31"]},
+  {v:"8.5",a:["2026-01-01","2027-12-31"],s:["2028-01-01","2029-12-31"]},
+  {v:"8.6",a:["2026-11-19","2028-12-31"],s:["2029-01-01","2030-12-31"]}
+];
+const VOTES=[
+  {l:"Application partielle",y:33,n:0,a:0,ok:1},
+  {l:"Licence BSD-3-Clause",y:51,n:0,a:2,ok:1},
+  {l:"Polling API",y:33,n:1,a:4,ok:1},
+  {l:"return dans finally",y:39,n:3,a:0,ok:1},
+  {l:"Déprécier list()",y:23,n:23,a:0,ok:0},
+  {l:"Génériques effacés",y:7,n:19,a:10,ok:0}
+];
+const G0=new Date("2026-01-01"),G1=new Date("2031-01-01"),pc=d=>((new Date(d)-G0)/(G1-G0)*100).toFixed(2);
+const seg=(r,c)=>r?`<i class="${c}" style="left:${pc(r[0])}%;width:${(pc(r[1])-pc(r[0])).toFixed(2)}%"></i>`:"";
+document.getElementById("gantt").innerHTML=BRANCHES.map(b=>`<div class="gr"><b>${b.v}</b><div class="track">${seg(b.a,"a")}${seg(b.s,"s")}<span class="now" style="left:${pc("2026-12-01")}%"></span></div></div>`).join("")
+  +`<div class="gx"><span></span><div>${[2026,2027,2028,2029,2030,2031].map(y=>`<span style="left:${pc(y+"-01-01")}%;${y==2026?"transform:none":y==2031?"transform:translateX(-100%)":""}">${y}</span>`).join("")}</div></div>`;
+document.getElementById("votes").innerHTML=VOTES.map(v=>{const t=v.y+v.n||1,w=x=>(x/t*100).toFixed(1);return `<div class="v"><span>${v.l}</span><span class="bar"><i class="y" style="width:${w(v.y)}%"></i><i class="n" style="width:${w(v.n)}%"></i><span class="t"></span></span><em class="${v.ok?"":"r"}">${v.y}–${v.n}${v.a?` (${v.a})`:""}</em></div>`}).join("");
+const s=document.getElementById("tl");
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<620,L=narrow?72:96,R=narrow?14:28,T=34,B=34;
+  const x=d=>L+(new Date(d)-START)/(END-START)*(W-L-R);
+  const lh=(H-T-B)/3,y=i=>T+lh*i+lh/2;
+  let o="";
+  LANES.forEach((n,i)=>{o+=`<line x1="${L}" x2="${W-R}" y1="${y(i)}" y2="${y(i)}" stroke="var(--rule)" stroke-width="${i==2?8:2}" stroke-linecap="round"/><text x="0" y="${y(i)+5}" fill="${i==2?"var(--sec)":"var(--ink)"}" font-weight="600">${n}</text>`;});
+  MONTHS.forEach((m,i)=>{if(narrow&&i%3)return;const xx=x(new Date(2026,i,1));o+=`<line x1="${xx}" x2="${xx}" y1="${T-6}" y2="${H-B+4}" stroke="var(--rule)"/><text x="${xx}" y="${H-10}" fill="var(--mute)" text-anchor="middle">${m}</text>`;});
+  EVENTS.forEach(e=>{
+    const xx=x(e.d),yy=y(e.lane),c=e.lane==0?"var(--acc)":"var(--ink)";
+    if(e.k=="s"){o+=`<rect x="${xx-2}" y="${yy-11}" width="4" height="22" rx="1" fill="var(--sec)"><title>Release de sécurité, ${e.d}</title></rect>`;return;}
+    if(e.k=="q"){o+=`<circle cx="${xx}" cy="${yy}" r="3" fill="var(--bg)" stroke="${c}" stroke-width="1.5"><title>Release corrective, ${e.d}</title></circle>`;return;}
+    if(e.k=="o"||e.k=="x")o+=`<rect x="${xx-6}" y="${yy-6}" width="12" height="12" transform="rotate(45 ${xx} ${yy})" fill="${e.k=="o"?c:"var(--bg)"}" stroke="${c}" stroke-width="2"/>`;
+    else o+=`<circle cx="${xx}" cy="${yy}" r="${e.k=="M"?8:5}" fill="${e.k=="M"?c:"var(--bg)"}" stroke="${c}" stroke-width="2"/>`;
+    if(narrow&&e.k!="M")return;
+    const ty=e.b?yy+26:yy-15,anchor=xx>W-R-60?"end":xx<L+40?"start":"middle";
+    o+=`<text x="${xx}" y="${ty}" text-anchor="${anchor}" fill="${c}" font-weight="${e.k=="M"?600:400}">${e.t}${e.k=="x"?" (rejetée)":""}</text>`;
+  });
+  const a=x("2026-10-21"),ay=y(2);
+  if(!narrow)o+=`<line x1="${a-4}" y1="${ay+8}" x2="${a-20}" y2="${ay+22}" stroke="var(--sec)"/><text x="${a-24}" y="${ay+27}" fill="var(--sec)" text-anchor="end">2 RCE, CVSS 9,2</text>`;
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" font-family="Inter,system-ui,sans-serif">${o}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
