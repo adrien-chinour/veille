@@ -1,8 +1,8 @@
 # Design des articles de veille
 
-Le style est fixe pour que toutes les veilles forment une série. L'`article.html` de chaque veille en est
+Le style est fixe pour que toutes les veilles forment une série. L'`index.html` de chaque veille en est
 l'implémentation (la première : `veilles/2026-12-01-react-nextjs/`) : on garde le `<style>` tel quel et on n'y
-ajoute que ce que le sujet exige. L'index du site (`scripts/build_site.py`) reprend les mêmes polices et couleurs.
+ajoute que ce que le sujet exige. L'`index.html` racine du site reprend les mêmes polices et couleurs.
 
 ## Principe
 
@@ -47,4 +47,5 @@ notes en marge. Le texte est minimaliste ; les graphiques portent les dates, les
 
 - Doit tenir à 400px et à 700px : la frise réduit ses étiquettes (mois un sur trois, correctifs sans libellé)
   sous 620px ; route et barres passent en vertical sous 700px.
-- Script dans un bloc `{ }`, données en tableaux, dessin dans un `ResizeObserver`.
+- Script dans un bloc `{ }`, données en tableaux, dessin dans un `ResizeObserver`. Commentaires de code en
+  anglais.

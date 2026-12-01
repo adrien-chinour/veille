@@ -21,10 +21,10 @@ React Foundation, View Transitions et Fragment Refs stables, Cache Components pa
 | 3 | [DoS and Source Code Exposure in RSC](https://react.dev/blog/2025/12/11/denial-of-service-and-source-code-exposure-in-react-server-components) | officielle | 2025-12-11 (maj 2026-01-26) | 2026-12-01 | CVE-2025-55184, -67779, -55183, CVE-2026-23864 ; versions sûres 19.0.4, 19.1.5, 19.2.4 |
 | 4 | [The React Foundation](https://react.dev/blog/2026/02/24/the-react-foundation) | officielle | 2026-02-24 | 2026-12-01 | React, React Native, JSX transférés à la fondation (Linux Foundation) |
 | 5 | [VersionLog React](https://versionlog.com/react/) | tierce | — | 2026-12-01 | 19.3.1 au 2026-10-14 |
-| 6 | [Next.js Blog](https://nextjs.org/blog) | officielle | — | 2026-12-01 | Liste des versions et des 8 bulletins de sécurité de la période |
-| 7 | [Next.js 16.2](https://nextjs.org/blog/next-16-2) | officielle | 2026-03-18 | 2026-12-01 | Démarrage dev −87 %, Adapters stables, `next start --inspect` |
-| 8 | [Next.js 16.3](https://nextjs.org/blog/next-16-3) | officielle | 2026-08-03 | 2026-12-01 | Mémoire dev −90 %, cache de build, Instant Navigations, TypeScript 7, `AGENTS.md` |
-| 9 | [Next.js 16.4](https://nextjs.org/blog/next-16-4) | officielle | 2026-10-06 | 2026-12-01 | Cache Components par défaut, `ensureStatic`, `next upgrade --agent`, défaut de Next 17 |
+| 6 | [Next.js Blog](https://nextjs.org/blog) | officielle | — | 2026-12-01 | Liste des versions, dont 16.1 (index seulement), et des 8 bulletins de sécurité Next.js de la période (2025-12-03, 2025-12-11, 2026-07-20, 2026-08-25, 2026-09-22, 2026-09-30, 2026-10-14, 2026-11-03) |
+| 7 | [Next.js 16.2](https://nextjs.org/blog/next-16-2) | officielle | 2026-03-18 | 2026-12-01 | Démarrage dev −87 %, rendu HTML des RSC 25 à 60 % plus rapide, Adapters stables, `next start --inspect` |
+| 8 | [Next.js 16.3](https://nextjs.org/blog/next-16-3) | officielle | 2026-08-03 | 2026-12-01 | Mémoire dev jusqu'à −90 %, cache de build, streams Node natifs (jusqu'à +22 % de requêtes), Instant Navigations, TypeScript 7, `AGENTS.md` |
+| 9 | [Next.js 16.4](https://nextjs.org/blog/next-16-4) | officielle | 2026-10-06 | 2026-12-01 | Cache Components par défaut, `ensureStatic`, `next upgrade --agent`, cache disque Turbopack 20 à 25 % plus petit, défaut de Next 17 |
 | 10 | [Wikipédia Next.js](https://en.wikipedia.org/wiki/Next.js) | tierce | — | 2026-12-01 | 16.4.6 au 2026-11-09 |
 
 ## Non vérifié

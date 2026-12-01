@@ -11,7 +11,7 @@ Arguments : $ARGUMENTS. Le **sujet** est le texte libre ; une **période** expli
 
 Le skill vit dans le dépôt `~/code/veille` (GitHub `adrien-chinour/veille`, public, site
 <https://adrien-chinour.github.io/veille/>), dans `.claude/skills/veille/`. Lire le `CLAUDE.md` du dépôt **en
-entier avec l'outil Read** avant tout : il fixe la structure, le contrat d'`article.html` et les règles.
+entier avec l'outil Read** avant tout : il fixe la structure, le contrat de l'article et les règles.
 
 ## 1. Situer la veille
 
@@ -53,27 +53,28 @@ entier avec l'outil Read** avant tout : il fixe la structure, le contrat d'`arti
 ## 4. Écrire et publier l'article
 
 1. Appeler `Artifact` `action: "quickstart"` avec `intent: "other"` (une fois par session), puis lire
-   `design.md` (à côté de ce fichier) et l'`article.html` de la veille la plus récente du dépôt : ils fixent le
+   `design.md` (à côté de ce fichier) et l'`index.html` de la veille la plus récente du dépôt : ils fixent le
    style maison, qui prime sur les cartes de couleurs génériques du quickstart.
-2. Copier cet `article.html` vers `veilles/<DATE>-<slug>/article.html` et le réécrire : garder le `<style>`, la
-   structure des sections et le moteur de la frise ; remplacer le titre, le texte, les tableaux `EVENTS`, `LANES`,
-   `GAINS` et les sections. Adapter les couloirs et l'infographie secondaire au sujet (voir `design.md`).
-   Respecter le contrat d'`article.html` du `CLAUDE.md` : la même page sert l'artefact et le site.
-3. Publier avec `Artifact` (`file_path` = l'article, `title` « Veille <sujet> », `icon` `article`, une phrase en
+2. Copier cet `index.html` vers `veilles/<DATE>-<slug>/index.html` et le réécrire : garder l'en-tête HTML, le
+   `<style>`, le lien de retour, la structure des sections et le moteur de la frise ; remplacer le titre, le
+   texte, les tableaux `EVENTS`, `LANES`, `GAINS` et les sections. Adapter les couloirs et l'infographie
+   secondaire au sujet (voir `design.md`). Respecter le contrat de l'article du `CLAUDE.md` : la même page
+   complète sert l'artefact et le site.
+3. Ajouter la veille en tête de la liste de l'`index.html` racine (date, sujet, texte du `<h1>`, période).
+4. Publier avec `Artifact` (`file_path` = l'article, `title` « Veille <sujet> », `icon` `article`, une phrase en
    `description`). Reporter l'URL dans l'en-tête `artefact` de `sources.md`.
 
 ## 5. Vérifier, committer, PR
 
-1. `scripts/check.sh` puis `python3 -I scripts/build_site.py <scratchpad>/site` doivent passer dans le
-   worktree ; le site généré liste la nouvelle veille en tête.
+1. `scripts/check.sh` doit passer dans le worktree (structure, page complète, présence dans l'index racine).
 2. Relire l'article contre `sources.md` : chaque chiffre et chaque date de l'article figure dans le tableau des
    sources ou dans « Non vérifié ».
 3. Commit `docs: veille <sujet> du <DATE>` (Conventional Commits, français), push de la branche, PR vers `main`
-   avec le lien de l'artefact. Ne jamais fusionner : à la fusion, le workflow Pages publie la page sur
-   `https://adrien-chinour.github.io/veille/<DATE>-<slug>/`.
+   avec le lien de l'artefact. Ne jamais fusionner : à la fusion, GitHub Pages sert la page sur
+   `https://adrien-chinour.github.io/veille/veilles/<DATE>-<slug>/`.
 
 ## 6. Rendre compte
 
 Répondre à l'utilisateur en quelques lignes : versions actuelles, trois à cinq changements majeurs, ce qui est
-urgent, le lien de l'artefact, celui de la PR et l'adresse que la page aura sur le site, ce qui n'a pas pu être vérifié. Puis l'entrée de journal du
-workspace (portée `code/veille`) comme pour toute tâche.
+urgent, le lien de l'artefact, celui de la PR et l'adresse que la page aura sur le site, ce qui n'a pas pu
+être vérifié. Puis l'entrée de journal du workspace (portée `code/veille`) comme pour toute tâche.

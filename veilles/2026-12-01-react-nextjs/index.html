@@ -1,14 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Veille React et Next.js</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work : article de veille, lu seul, calme et dense
-   IDEA la page d'une revue technique : une colonne de lecture, des infographies qui débordent à droite, des notes en marge
-   PICTURE frise de l'année à l'échelle réelle, trois couloirs (React, Next.js, sécurité)
-   COLOUR blanc, encre #14110f, outremer #1d2bd8 pour React et l'accent, rouge #d7263d réservé à la sécurité ; nuit #0d0e18
-   TYPE Spectral 500 titres + Spectral texte, Inter pour chiffres, légendes et infographies
-   LAYOUT titre et chapô sur 760px, frise pleine largeur dessous, chiffres en une rangée filetée ; téléphone : tout empilé */
+/* VOICE work: a tech watch article, read on its own, calm and dense
+   IDEA a technical journal page: one reading column, full-width infographics, margin notes
+   PICTURE the year's timeline at true time scale, three lanes (React, Next.js, security)
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for React and accent, red #d7263d for security only; night #0d0e18
+   TYPE Spectral 500 headings + Spectral body, Inter for figures, captions and infographics
+   LAYOUT title and lede up to 760px, full-width timeline below, key figures in one ruled row; phone: stacked */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e7ef);--mute:light-dark(#5b5d68,#9c9eb0);--rule:light-dark(#e3e3ea,#262838);--acc:light-dark(#1d2bd8,#8a93ff);--sec:light-dark(#d7263d,#ff6b7c);--tint:light-dark(#f2f3fd,#151733)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -62,21 +67,25 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 .route b{display:block;font-size:15px}
 .src{font:14px/1.5 Inter,system-ui,sans-serif;padding-left:22px;margin:6px 0 0}
 .src li{margin-bottom:5px;overflow-wrap:anywhere}
+.back{font:14px Inter,system-ui,sans-serif;padding-block:16px 0}
+.back a{color:var(--mute)}
 @media(max-width:700px){.route{grid-template-columns:minmax(0,1fr)}.route div{padding:0 0 16px 30px}.route div::before{top:0;bottom:0;left:6px;right:auto;width:3px;height:auto}.g{grid-template-columns:minmax(0,1fr) auto}.g i{grid-column:1/-1;grid-row:2}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.figs div+div{border-left:0;padding-left:0}.figs div{border-bottom:1px solid var(--rule)}}
 </style>
-
+</head>
+<body>
+<nav class="band back"><a href="https://adrien-chinour.github.io/veille/">Toutes les veilles</a></nav>
 <header class="band"><div class="wrap">
   <p class="meta"><b>Veille</b> React et Next.js, de décembre 2025 à décembre 2026. Rédigée le 1er décembre 2026.</p>
   <h1>React 19.3 et Next.js 16.4 : un an de nouveautés sans version majeure</h1>
   <p class="lede">React est en 19.3 et Next.js en 16.4. Les numéros de version bougent peu ; le cache par défaut de Next.js, les animations natives de React et une série de failles critiques dans les Server Components changent davantage la façon de travailler.</p>
   <div class="fig" id="tl" role="img" aria-label="Frise de décembre 2025 à décembre 2026 : versions de React, de Next.js et bulletins de sécurité"></div>
-  <p class="cap">Versions mineures en grand, correctifs en petit. Chaque marque rouge est un bulletin de sécurité publié par React ou Next.js.</p>
+  <p class="cap">Versions mineures en grand, correctifs en petit. Chaque marque rouge est un bulletin de sécurité Next.js ; ceux de décembre 2025 portent sur les failles React Server Components, publiées le même jour par React.<sup><a href="#s6">6</a></sup></p>
   <div class="figs">
-    <div><b>19.3.1</b><span>dernière version de React (14 oct. 2026)</span></div>
-    <div><b>16.4.6</b><span>dernière version de Next.js (9 nov. 2026)</span></div>
-    <div class="s"><b>10,0</b><span>score CVSS de la faille RSC de décembre 2025</span></div>
-    <div class="s"><b>8</b><span>bulletins de sécurité Next.js en douze mois</span></div>
+    <div><b>19.3.1</b><span>dernière version de React (14 oct. 2026)<sup><a href="#s5">5</a></sup></span></div>
+    <div><b>16.4.6</b><span>dernière version de Next.js (9 nov. 2026)<sup><a href="#s10">10</a></sup></span></div>
+    <div class="s"><b>10,0</b><span>score CVSS de la faille RSC de décembre 2025<sup><a href="#s2">2</a></sup></span></div>
+    <div class="s"><b>8</b><span>bulletins de sécurité Next.js en douze mois<sup><a href="#s6">6</a></sup></span></div>
   </div>
 </div></header>
 
@@ -86,11 +95,11 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     <ul class="do">
       <li>Vérifier que <code>react-server-dom-*</code> est au moins en 19.0.4, 19.1.5 ou 19.2.4 : les premiers correctifs de décembre étaient incomplets.<sup><a href="#s3">3</a></sup></li>
       <li>Passer Next.js sur le dernier correctif de sa branche ; un bulletin de sécurité est sorti presque chaque mois depuis juillet.<sup><a href="#s6">6</a></sup></li>
-      <li>Activer le React Compiler et retirer progressivement les <code>useMemo</code> et <code>useCallback</code> écrits à la main.</li>
+      <li>Activer le React Compiler (version 1.0 d'octobre 2025, à vérifier, voir plus bas) et retirer progressivement les <code>useMemo</code> et <code>useCallback</code> écrits à la main.</li>
       <li>Prévoir la migration vers Cache Components : c'est le défaut des nouveaux projets depuis 16.4 et ce sera le défaut de Next.js 17.<sup><a href="#s9">9</a></sup></li>
     </ul>
   </div>
-  <aside class="note s"><b>Pourquoi c'est urgent</b>CVE-2025-55182 permet d'exécuter du code à distance sans authentification sur toute application qui utilise les Server Components : Next.js, React Router, Waku, Parcel, Vite.</aside>
+  <aside class="note s"><b>Pourquoi c'est urgent</b>CVE-2025-55182 permet d'exécuter du code à distance sans authentification sur toute application qui utilise les Server Components : Next.js, React Router, Waku, Parcel, Vite.<sup><a href="#s2">2</a></sup></aside>
 </div></section>
 
 <section class="band"><div class="wrap sec">
@@ -124,7 +133,7 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
     <div class="scroll"><table>
       <thead><tr><th>Version</th><th>Date</th><th>Ce qui compte</th></tr></thead>
       <tbody>
-        <tr><td class="n">16.1</td><td class="n">18 déc. 2025</td><td>Cache Turbopack sur disque en développement, nouvel analyseur de bundle.</td></tr>
+        <tr><td class="n">16.1</td><td class="n">18 déc. 2025</td><td>Cache Turbopack sur disque en développement, nouvel analyseur de bundle.<sup><a href="#s6">6</a></sup></td></tr>
         <tr><td class="n">16.2</td><td class="n">18 mars 2026</td><td>Adapters stables pour héberger hors Vercel, <code>next start --inspect</code>, <code>transitionTypes</code> sur <code>&lt;Link&gt;</code>.</td></tr>
         <tr><td class="n">16.3</td><td class="n">3 août 2026</td><td>Instant Navigations en option, <code>next/root-params</code>, TypeScript 7, bloc <code>AGENTS.md</code> tenu à jour par <code>next dev</code>.</td></tr>
         <tr><td class="n">16.4</td><td class="n">6 oct. 2026</td><td>Cache Components par défaut dans <code>create-next-app</code>, <code>ensureStatic</code>, <code>next upgrade --agent</code>, React 19.3.</td></tr>
@@ -178,8 +187,7 @@ const EVENTS=[
   {lane:1,d:"2026-08-03",t:"16.3",k:"M"},
   {lane:1,d:"2026-10-06",t:"16.4",k:"M"},
   {lane:1,d:"2026-11-09",t:"16.4.6",k:"p"},
-  ...["2025-12-03","2025-12-11","2026-01-26"].map(d=>({lane:2,d,k:"s",src:"React"})),
-  ...["2026-07-20","2026-08-25","2026-09-22","2026-09-30","2026-10-14","2026-11-03"].map(d=>({lane:2,d,k:"s",src:"Next.js"}))
+  ...["2025-12-03","2025-12-11","2026-07-20","2026-08-25","2026-09-22","2026-09-30","2026-10-14","2026-11-03"].map(d=>({lane:2,d,k:"s"}))
 ];
 const LANES=["React","Next.js","Sécurité"];
 const START=new Date("2025-12-01"),END=new Date("2026-12-01");
@@ -187,7 +195,7 @@ const MONTHS=["déc.","janv.","févr.","mars","avr.","mai","juin","juil.","août
 const GAINS=[
   {l:"Démarrage de next dev",v:87,t:"−87 %",n:"16.2"},
   {l:"Mémoire en développement",v:90,t:"jusqu'à −90 %",n:"16.3"},
-  {l:"Cache disque Turbopack",v:22,t:"−20 à 25 %",n:"16.4"},
+  {l:"Taille du cache disque Turbopack",v:22,t:"−20 à 25 %",n:"16.4"},
   {l:"Rendu HTML des RSC",v:42,t:"+25 à 60 % de vitesse",n:"16.2"},
   {l:"Requêtes SSR sous charge",v:22,t:"jusqu'à +22 %",n:"16.3"}
 ];
@@ -202,7 +210,7 @@ const draw=()=>{
   MONTHS.forEach((m,i)=>{if(narrow&&i%3)return;const d=new Date(2025,11+i,1),xx=L+(d-START)/(END-START)*(W-L-R);o+=`<line x1="${xx}" x2="${xx}" y1="${T-6}" y2="${H-B+4}" stroke="var(--rule)"/><text x="${xx}" y="${H-10}" fill="var(--mute)" text-anchor="${i==12?"end":"middle"}">${m}${i==1||i==0?(i?" 26":" 25"):""}</text>`;});
   EVENTS.forEach(e=>{
     const xx=x(e.d),yy=y(e.lane),c=e.lane==0?"var(--acc)":"var(--ink)";
-    if(e.k=="s"){o+=`<rect x="${xx-2}" y="${yy-11}" width="4" height="22" rx="1" fill="var(--sec)"><title>Bulletin ${e.src}, ${e.d}</title></rect>`;return;}
+    if(e.k=="s"){o+=`<rect x="${xx-2}" y="${yy-11}" width="4" height="22" rx="1" fill="var(--sec)"><title>Bulletin de sécurité Next.js, ${e.d}</title></rect>`;return;}
     if(e.k=="o"){o+=`<rect x="${xx-6}" y="${yy-6}" width="12" height="12" transform="rotate(45 ${xx} ${yy})" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`;}
     else o+=`<circle cx="${xx}" cy="${yy}" r="${e.k=="M"?8:4.5}" fill="${e.k=="M"?c:"var(--bg)"}" stroke="${c}" stroke-width="2"/>`;
     if(narrow&&e.k!="M")return;
@@ -215,3 +223,5 @@ const draw=()=>{
 const ro=new ResizeObserver(draw);ro.observe(s);
 }
 </script>
+</body>
+</html>
