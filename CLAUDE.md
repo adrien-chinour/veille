@@ -1,17 +1,62 @@
 # Veille
 
-Dépôt des veilles techniques : sources consultées et articles générés. Pas de code applicatif.
+Dépôt public des veilles techniques : sources consultées et articles, publiés en site statique sur
+<https://adrien-chinour.github.io/veille/>. Pas de code applicatif.
 
-- Une veille = un dossier `veilles/AAAA-MM-JJ-<slug>/` avec `sources.md` et `article.html` (voir `README.md`).
-- Une veille se produit avec le skill `/veille <sujet>` ; il porte la méthode et le design des articles.
+## Structure
+
+```
+veilles/AAAA-MM-JJ-<slug>/
+  sources.md     en-tête sujet, date, periode, artefact ; synthèse, sources, non vérifié, prochaine veille
+  article.html   l'article : fragment HTML, publié tel quel en artefact Claude et enveloppé pour le site
+.claude/skills/veille/  le skill /veille : méthode (SKILL.md) et design des articles (design.md)
+scripts/check.sh        vérifie la structure des veilles
+scripts/build_site.py   génère _site/ : une page par veille et l'index, le plus récent en premier
+.github/workflows/pages.yml   check + build sur chaque PR, déploiement Pages sur main
+```
+
+## Créer une nouvelle veille
+
+Le chemin normal est le skill `/veille <sujet> [période]` (`.claude/skills/veille/`, lié dans
+`~/.claude/skills/veille` pour être disponible depuis n'importe quelle session) : il fait la recherche
+et suit les étapes ci-dessous. Sans le skill, ou pour reprendre une veille à la main :
+
+1. Worktree : `git worktree add ~/code/.worktrees/veille/veille/<DATE>-<slug> -b veille/<DATE>-<slug> origin/main`.
+   Jamais de branche dans le checkout principal.
+2. Dossier `veilles/<DATE>-<slug>/`, slug en kebab-case court (`react-nextjs`). Si le sujet a déjà une veille,
+   la période part de sa date et sa section « Prochaine veille » donne les points à suivre.
+3. `sources.md` : copier celui de la veille la plus récente et le réécrire. Une ligne par page réellement lue ;
+   les numéros du tableau sont ceux des renvois `<sup>` de l'article.
+4. `article.html` : copier celui de la veille la plus récente et remplacer contenu et données. Le design est
+   fixé par `.claude/skills/veille/design.md` : on garde le `<style>` et le moteur de la frise.
+5. Publier l'article en artefact Claude (titre « Veille <sujet> », icône `article`) et reporter son URL dans
+   l'en-tête `artefact` de `sources.md`.
+6. Vérifier (voir plus bas), commit `docs: veille <sujet> du <DATE>`, PR vers `main`. Le site se met à jour
+   à la fusion.
+
+## Contrat d'`article.html`
+
+- Fragment, pas de document complet : `<title>`, `<meta>`, `<link>` de polices, un seul `<style>`, puis le
+  balisage et un `<script>`. Pas de `<!doctype>`, `<html>`, `<head>` ni `<body>` : l'hôte d'artefacts et
+  `build_site.py` les ajoutent. Tout ce qui précède le dernier `</style>` va dans le `<head>` du site.
+- Un seul `<h1>` : son texte est le titre de la veille dans l'index du site.
+- Ressources externes : polices Google Fonts seulement, aucune image distante ni requête réseau ; tout le reste
+  est inline (SVG, données en tableaux JS). Pas de lien relatif hors ancres `#` : la page vit à deux adresses.
+- Lisible à 400px, en clair et en sombre (`light-dark()`).
+
+## Règles
+
 - `sources.md` et `article.html` d'une veille fusionnée ne se réécrivent pas : une nouvelle veille crée un
   nouveau dossier. Seule exception : corriger une erreur factuelle, en le disant dans la PR.
 - Rédaction en français ; chaque fait de l'article renvoie à une source du tableau, sinon il va dans
-  « Non vérifié ».
+  « Non vérifié ». Le dépôt est public : jamais d'information privée ni de nom de projet interne.
+- Le workflow suit `~/workspace/knowledge/conventions/github-actions-durcissement.md` (actions épinglées par
+  SHA, `permissions: {}`) ; le vérifier avec actionlint et zizmor après toute modification.
 
 ## Workflow agent
 
 - **Mode** : poc
-- **Vérification** : `scripts/check.sh`
+- **Vérification** : `scripts/check.sh && python3 -I scripts/build_site.py`
 - **Branches** : `veille/<AAAA-MM-JJ>-<slug>` pour une veille, `feat/<slug>` pour la structure ; base `main`.
+- **CI** : workflow `Publish veilles to GitHub Pages`.
 - **Fusion** : le mainteneur.
