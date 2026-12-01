@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veille Cloud SQL 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a tech watch article, read on its own, calm and dense
+   IDEA a technical journal page: one reading column, full-width infographics, margin notes
+   PICTURE the year's timeline at true time scale, three lanes (engine versions, GA, breaking changes and security)
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for releases and accent, red #d7263d for security and breaking changes only; night #0d0e18
+   TYPE Spectral 500 headings + Spectral body, Inter for figures, captions and infographics
+   LAYOUT title and lede up to 760px, full-width timeline below, key figures in one ruled row; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e7ef);--mute:light-dark(#5b5d68,#9c9eb0);--rule:light-dark(#e3e3ea,#262838);--acc:light-dark(#1d2bd8,#8a93ff);--sec:light-dark(#d7263d,#ff6b7c);--tint:light-dark(#f2f3fd,#151733);--soft:light-dark(#b9befa,#3b4290)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Spectral,Georgia,serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.sans,.fig,.figs,.note,.meta,table,.route,.dumb,.gantt{font-family:Inter,system-ui,sans-serif}
+.meta{font-size:14px;color:var(--mute);margin:0 0 14px}
+.meta b{color:var(--acc);font-weight:600}
+h1{font-weight:500;font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:40em;margin:0}
+h2{font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+h3{font:600 16px/1.4 Inter,system-ui,sans-serif;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--acc);text-underline-offset:3px}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--tint);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+sup a{font:600 12px Inter,sans-serif;text-decoration:none;margin-left:1px}
+.fig{position:relative;height:300px;margin-top:28px;border-top:1px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px}
+.cap{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--mute);margin:8px 0 0;max-width:46em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:26px}
+.figs div{padding:16px 18px 16px 0}
+.figs div+div{border-left:1px solid var(--rule);padding-left:18px}
+.figs b{display:block;font-weight:600;font-size:clamp(30px,3.6vw,40px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs .s b{color:var(--sec)}
+.figs span{font-size:14px;line-height:1.35;display:block;margin-top:6px;color:var(--mute)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 56px;border-top:1px solid var(--rule)}
+@media(min-width:1000px){.sec{grid-template-columns:minmax(0,680px) minmax(0,280px);justify-content:space-between}}
+.note{font-size:14px;line-height:1.5;border-left:2px solid var(--acc);padding:2px 0 2px 14px;align-self:start;margin-top:6px}
+.note.s{border-color:var(--sec)}
+.note b{display:block;margin-bottom:4px}
+.do{list-style:none;padding:0;margin:8px 0 0}
+.do li{padding:10px 0 10px 30px;border-bottom:1px solid var(--rule);position:relative}
+.do li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:12px;border:2px solid var(--acc);border-radius:2px}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 10px}
+.route div{padding:26px 10px 0 0;position:relative;font-size:14px;line-height:1.4}
+.route div::before{content:"";position:absolute;top:6px;left:0;right:0;height:3px;background:var(--sec)}
+.route div::after{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--sec)}
+.route div.now::after{background:var(--sec)}
+.route div.f::before{background:repeating-linear-gradient(90deg,var(--sec) 0 6px,transparent 6px 11px)}
+.route div.f::after{border-style:dashed}
+.route b{display:block;font-size:15px}
+.dumb{margin:14px 0 8px;font-size:14px}
+.dr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.dt{position:relative;height:14px}
+.dt .l{position:absolute;top:6px;height:2px;background:var(--acc)}
+.dt .p,.dt .g{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--acc)}
+.dt .p{background:var(--bg)}.dt .g{background:var(--acc)}
+.dr em{font-style:normal;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;color:var(--mute);font-size:13px;padding-top:4px}
+.dx div{position:relative;height:18px}
+.dx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:6px 0 16px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:50%;border:2px solid var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 32px;font-size:15px}
+.cols ul{margin:0 0 12px;padding-left:18px}
+.src{font:14px/1.5 Inter,system-ui,sans-serif;padding-left:22px;margin:6px 0 0}
+.src li{margin-bottom:5px;overflow-wrap:anywhere}
+.back{font:14px Inter,system-ui,sans-serif;padding-block:16px 0}
+.back a{color:var(--mute)}
+@media(max-width:700px){.route{grid-template-columns:minmax(0,1fr)}.route div{padding:0 0 16px 30px}.route div::before{top:0;bottom:0;left:6px;right:auto;width:3px;height:auto}.dr,.dx{grid-template-columns:minmax(0,1fr) auto}.dr .dt{grid-column:1/-1;grid-row:2}.dx span:first-child{display:none}.dx div{grid-column:1/-1}}
+@media(max-width:600px){.figs div+div{border-left:0;padding-left:0}.figs div{border-bottom:1px solid var(--rule)}}
+.gantt{margin:14px 0 8px;font-size:14px}
+.gr{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.gr b{font-weight:600;font-variant-numeric:tabular-nums}
+.track{position:relative;height:18px}
+.track i{position:absolute;top:0;bottom:0;border-radius:1px}
+.track .a{background:var(--acc)}
+.track .s{background:var(--soft)}
+.track .now{position:absolute;top:-8px;bottom:-8px;width:0;border-left:2px solid var(--sec)}
+.gx{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;color:var(--mute);font-size:13px;padding-top:4px}
+.gx div{position:relative;height:18px}
+.gx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<nav class="band back"><a href="https://adrien-chinour.github.io/veille/">Toutes les veilles</a></nav>
+<header class="band"><div class="wrap">
+  <p class="meta"><b>Veille</b> Cloud SQL (Google Cloud), de janvier à décembre 2026. Rédigée le 2 décembre 2026.</p>
+  <h1>Cloud SQL accueille MySQL 9.7 et SQL Server 2025, MySQL 8.0 devient payant au 1er janvier</h1>
+  <p class="lede">L'année apporte MySQL 9.7, SQL Server 2025, un serveur MCP pour les trois moteurs et les déploiements blue-green pour MySQL. Elle prépare aussi une échéance : à partir du 1er janvier 2027, les instances MySQL 8.0 basculent en support étendu facturé.</p>
+  <div class="fig" id="tl" role="img" aria-label="Frise de janvier à décembre 2026 : versions de moteurs, passages en GA et ruptures de Cloud SQL"></div>
+  <p class="cap">En haut, les versions de moteurs ; au milieu, les passages en GA (dédoublonnés entre les trois moteurs) ; en rouge, les changements cassants, le bulletin de sécurité et les incidents d'exploitation.<sup><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s3">3</a>,<a href="#s8">8</a></sup></p>
+  <div class="figs">
+    <div><b>9.7</b><span>MySQL, en GA depuis le 13 août 2026<sup><a href="#s1">1</a></sup></span></div>
+    <div class="s"><b>1er janv.</b><span>MySQL 8.0 entre en support étendu payant<sup><a href="#s4">4</a></sup></span></div>
+    <div><b>21</b><span>lancements en GA et 16 en Preview, trois moteurs confondus<sup><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s3">3</a></sup></span></div>
+    <div><b>201</b><span>entrées de release notes : 78 MySQL, 72 PostgreSQL, 51 SQL Server<sup><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s3">3</a></sup></span></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Ce qu'il faut faire sur un projet existant</h2>
+    <ul class="do">
+      <li>Migrer MySQL 8.0 vers 8.4, la version par défaut, avant le 1er janvier 2027. Sinon l'instance est inscrite d'office au support étendu, facturé par vCPU.<sup><a href="#s4">4</a>,<a href="#s7">7</a></sup></li>
+      <li>Planifier PostgreSQL 14 avant le 1er février 2027 ; PostgreSQL 13 est facturé en support étendu depuis le 1er février 2026.<sup><a href="#s4">4</a></sup></li>
+      <li>Après la compromission de l'autorité eMudhra : Cloud SQL Auth Proxy 2.26.3 ou plus, Proxy Operator 1.8.4 ou plus, certificats CA à jour sur les hôtes et dans les connecteurs.<sup><a href="#s1">1</a>,<a href="#s8">8</a></sup></li>
+      <li>Vérifier les exports : depuis le 28 septembre, les rôles <code>cloudsql.viewer</code>, <code>reader</code> et <code>viewer</code> n'ont plus la permission <code>cloudsql.instances.export</code>.<sup><a href="#s1">1</a></sup></li>
+    </ul>
+  </div>
+  <aside class="note s"><b>SQL Server 2017</b>Plus de nouvelle instance à partir du 12 avril 2027, fin de vie le 13 octobre 2027. Cloud SQL ne propose pas de support étendu pour SQL Server.<sup><a href="#s3">3</a>,<a href="#s4">4</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Le support étendu se paie dès 2026</h2>
+    <p>Une version majeure passe trois ans en support étendu, facturé et sans nouvelles fonctionnalités, avant sa dépréciation. Le trait rouge marque le 1er décembre 2026.<sup><a href="#s4">4</a>,<a href="#s5">5</a></sup></p>
+    <div class="gantt" id="gantt"></div>
+    <div class="key"><span><i style="background:var(--acc);border-color:var(--acc);border-radius:1px"></i>Support standard</span><span><i style="background:var(--soft);border-color:var(--soft);border-radius:1px"></i>Support étendu payant</span></div>
+    <p>Le tarif, en us-central1, est de 0,07 $ par vCPU et par heure les deux premières années, puis 0,14 $ la troisième, doublé en haute disponibilité ; les remises d'engagement ne s'appliquent pas.<sup><a href="#s7">7</a></sup> Pour une instance HA de 4 vCPU, cela fait environ 409 $ par mois les deux premières années, et 818 $ ensuite (calcul sur 730 heures par mois).</p>
+  </div>
+  <aside class="note"><b>Point de départ</b>PostgreSQL 18 est en GA depuis le 20 novembre 2025. Les instances MySQL 5.6 et 5.7 et PostgreSQL 9.6 à 12 sont facturées en support étendu depuis le 1er mai 2025.<sup><a href="#s2">2</a>,<a href="#s4">4</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>MySQL 9.7 et SQL Server 2025 arrivent</h2>
+    <p><b>MySQL 9.7</b> (GA le 13 août, Enterprise Plus par défaut) apporte la recherche vectorielle avec index ANN, l'optimiseur hypergraph et les JSON Duality Views. Il se met à niveau en place depuis la 8.4, mais ne prend plus en charge <code>mysql_native_password</code> : les comptes doivent passer à <code>caching_sha2_password</code>.<sup><a href="#s1">1</a></sup></p>
+    <p><b>SQL Server 2025</b> est en GA depuis le 6 avril, en éditions Standard, Enterprise et Express. Côté PostgreSQL, deux vagues de versions mineures (juin et novembre) amènent la 18.6, et pgvector passe en 0.8.5.<sup><a href="#s2">2</a>,<a href="#s3">3</a></sup></p>
+    <h3>Disponibilité</h3>
+    <p>Les déploiements <b>blue-green</b> pour MySQL sont en GA depuis le 17 novembre ; PostgreSQL est annoncé « bientôt ». L'édition, le type de machine, le stockage et la version se changent en place depuis septembre. Les read pools SQL Server (jusqu'à 7 nœuds derrière un endpoint) sont en GA, avec autoscaling depuis novembre.<sup><a href="#s1">1</a>,<a href="#s3">3</a>,<a href="#s11">11</a></sup></p>
+  </div>
+  <aside class="note"><b>Machines</b>Les machines C4D (AMD Turin) Enterprise Plus arrivent dans 9 régions, dont europe-west9 à Paris, le 9 novembre.<sup><a href="#s1">1</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>L'IA passe par MCP, la connectivité par PSC</h2>
+    <p>Le <b>serveur MCP distant</b> de Cloud SQL est en GA depuis le 16 avril pour les trois moteurs, activé automatiquement avec l'API Admin ; des toolsets séparés (lecture seule, gestion d'instance, requêtes) ont suivi en août. Analyse conversationnelle, QueryData et parameterized secure views sont en Preview. Vector assist pour PostgreSQL est désactivé temporairement depuis le 30 mars.<sup><a href="#s1">1</a>,<a href="#s2">2</a></sup></p>
+    <p><b>Private Service Connect</b> devient l'option d'IP privée par défaut des nouveaux projets le 13 octobre. L'automatisation DNS et les endpoints régionaux de l'API Admin sont en GA, et une instance de 16 vCPU ou plus accepte jusqu'à 100 000 connexions MySQL ou 129 024 connexions PostgreSQL via PSC.<sup><a href="#s1">1</a>,<a href="#s2">2</a></sup></p>
+    <h3>Sécurité</h3>
+    <p>Rechiffrement CMEK en place sans interruption, Workforce Identity Federation, Microsoft Entra ID pour SQL Server et détection de force brute pour PostgreSQL.<sup><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s3">3</a></sup></p>
+  </div>
+  <aside class="note s"><b>Fuseaux canadiens</b>Les instances non patchées utilisant les fuseaux d'Alberta, de Colombie-Britannique ou du Manitoba décalent d'une heure depuis le 1er novembre.<sup><a href="#s1">1</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Sources</h2>
+    <ol class="src">
+      <li id="s1"><a href="https://cloud.google.com/sql/docs/mysql/release-notes">Cloud SQL for MySQL release notes</a>, Google Cloud</li>
+      <li id="s2"><a href="https://cloud.google.com/sql/docs/postgres/release-notes">Cloud SQL for PostgreSQL release notes</a>, Google Cloud</li>
+      <li id="s3"><a href="https://cloud.google.com/sql/docs/sqlserver/release-notes">Cloud SQL for SQL Server release notes</a>, Google Cloud</li>
+      <li id="s4"><a href="https://cloud.google.com/sql/docs/db-versions">Database version policies</a>, Google Cloud, mise à jour du 24 nov. 2026</li>
+      <li id="s5"><a href="https://cloud.google.com/sql/docs/mysql/extended-support">Extended support (MySQL)</a>, Google Cloud</li>
+      <li id="s6"><a href="https://cloud.google.com/sql/docs/postgres/extended-support">Extended support (PostgreSQL)</a>, Google Cloud</li>
+      <li id="s7"><a href="https://cloud.google.com/sql/pricing">Cloud SQL pricing</a>, Google Cloud</li>
+      <li id="s8"><a href="https://cloud.google.com/support/bulletins">Security bulletins</a>, Google Cloud</li>
+      <li id="s9"><a href="https://cloud.google.com/sql/docs/security-bulletins">Cloud SQL security bulletins</a>, Google Cloud</li>
+      <li id="s10"><a href="https://cloud.google.com/blog/topics/google-cloud-next/google-cloud-next-2026-wrap-up">Google Cloud Next 2026 Wrap Up</a>, 25 avr. 2026</li>
+      <li id="s11"><a href="https://cloud.google.com/blog/products/databases/cloud-sql-blue-green-deployments">Cloud SQL for MySQL blue-green deployments</a>, 29 oct. 2026</li>
+      <li id="s12"><a href="https://cloud.google.com/blog/products/databases/database-center-improvements-from-next26">Database Center improvements from Next '26</a>, 12 mai 2026</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const VERS=[["2026-02-01","PG 13 payant",1],["2026-04-06","SQL Server 2025"],["2026-06-18"],["2026-08-13","MySQL 9.7"],["2026-11-03","PG 18.6",1]];
+const GA=[["2026-01-15"],["2026-02-10"],["2026-03-17"],["2026-04-02"],["2026-04-06"],["2026-04-16","MCP",1],["2026-04-20"],["2026-05-04"],["2026-06-08"],["2026-06-18"],["2026-06-22"],["2026-08-04","DNS PSC"],["2026-08-05"],["2026-09-08"],["2026-10-28"],["2026-11-04"],["2026-11-17","Blue-green",1]];
+const BREAK=[["2026-03-17"],["2026-04-10"],["2026-08-01"],["2026-09-28","Export retiré"],["2026-10-23","eMudhra",1],["2026-10-30"]];
+const EVENTS=[...VERS.map(([d,t,b])=>({lane:0,d,t,b,k:"v"})),...GA.map(([d,t,b])=>({lane:1,d,t,b,k:"g"})),...BREAK.map(([d,t,b])=>({lane:2,d,t,b,k:"s"}))];
+const LANES=["Versions","GA","Ruptures"];
+const START=new Date("2026-01-01"),END=new Date("2026-12-01");
+const MONTHS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const BRANCHES=[
+  {v:"MySQL 5.7",a:null,s:["2026-01-01","2028-02-01"]},
+  {v:"MySQL 8.0",a:["2026-01-01","2027-01-01"],s:["2027-01-01","2029-07-01"]},
+  {v:"PG 13",a:null,s:["2026-02-01","2029-02-01"]},
+  {v:"PG 14",a:["2026-01-01","2027-02-01"],s:["2027-02-01","2030-02-01"]},
+  {v:"PG 15",a:["2026-01-01","2028-02-01"],s:["2028-02-01","2031-02-01"]},
+  {v:"SQL 2017",a:["2026-01-01","2027-10-13"],s:null}
+];
+const G0=new Date("2026-01-01"),G1=new Date("2031-03-01"),pc=d=>((new Date(d)-G0)/(G1-G0)*100).toFixed(2);
+const seg=(r,c)=>r?`<i class="${c}" style="left:${pc(r[0])}%;width:${(pc(r[1])-pc(r[0])).toFixed(2)}%"></i>`:"";
+document.getElementById("gantt").innerHTML=BRANCHES.map(b=>`<div class="gr"><b>${b.v}</b><div class="track">${seg(b.a,"a")}${seg(b.s,"s")}<span class="now" style="left:${pc("2026-12-01")}%"></span></div></div>`).join("")
+  +`<div class="gx"><span></span><div>${[2026,2027,2028,2029,2030,2031].map(y=>`<span style="left:${pc(y+"-01-01")}%;${y==2026?"transform:none":""}">${y}</span>`).join("")}</div></div>`;
+const s=document.getElementById("tl");
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<620,L=narrow?64:84,R=narrow?14:28,T=34,B=34;
+  const x=d=>L+(new Date(d)-START)/(END-START)*(W-L-R);
+  const lh=(H-T-B)/3,y=i=>T+lh*i+lh/2;
+  let o="";
+  LANES.forEach((n,i)=>{o+=`<line x1="${L}" x2="${W-R}" y1="${y(i)}" y2="${y(i)}" stroke="var(--rule)" stroke-width="${i==2?8:2}" stroke-linecap="round"/><text x="0" y="${y(i)+5}" fill="${i==2?"var(--sec)":"var(--ink)"}" font-weight="600">${n}</text>`;});
+  MONTHS.forEach((m,i)=>{if(narrow&&i%3)return;const xx=x(new Date(2026,i,1));o+=`<line x1="${xx}" x2="${xx}" y1="${T-6}" y2="${H-B+4}" stroke="var(--rule)"/><text x="${xx}" y="${H-10}" fill="var(--mute)" text-anchor="middle">${m}</text>`;});
+  EVENTS.forEach(e=>{
+    const xx=x(e.d),yy=y(e.lane);
+    if(e.k=="s")o+=`<rect x="${xx-2.5}" y="${yy-11}" width="5" height="22" rx="1" fill="var(--sec)"><title>${e.d}</title></rect>`;
+    else if(e.k=="v")o+=`<circle cx="${xx}" cy="${yy}" r="${e.t&&!e.b?8:5}" fill="${e.t&&!e.b?"var(--acc)":"var(--bg)"}" stroke="var(--acc)" stroke-width="2"/>`;
+    else o+=`<circle cx="${xx}" cy="${yy}" r="6" fill="var(--acc)" stroke="var(--acc)" stroke-width="2"><title>GA, ${e.d}</title></circle>`;
+    if(!e.t||narrow&&e.k!="v")return;
+    if(narrow&&e.b)return;
+    const ty=e.b?yy+26:yy-15,anchor=xx>W-R-70?"end":xx<L+50?"start":"middle";
+    o+=`<text x="${xx}" y="${ty}" text-anchor="${anchor}" fill="${e.k=="s"?"var(--sec)":e.k=="v"?"var(--acc)":"var(--ink)"}" font-weight="${e.k=="v"?600:400}">${e.t}</text>`;
+  });
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" font-family="Inter,system-ui,sans-serif">${o}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
