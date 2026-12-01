@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veille React et Next.js</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a tech watch article, read on its own, calm and dense
+   IDEA a technical journal page: one reading column, full-width infographics, margin notes
+   PICTURE the year's timeline at true time scale, three lanes (React, Next.js, security)
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for React and accent, red #d7263d for security only; night #0d0e18
+   TYPE Spectral 500 headings + Spectral body, Inter for figures, captions and infographics
+   LAYOUT title and lede up to 760px, full-width timeline below, key figures in one ruled row; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e7ef);--mute:light-dark(#5b5d68,#9c9eb0);--rule:light-dark(#e3e3ea,#262838);--acc:light-dark(#1d2bd8,#8a93ff);--sec:light-dark(#d7263d,#ff6b7c);--tint:light-dark(#f2f3fd,#151733)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Spectral,Georgia,serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.sans,.fig,.figs,.note,.meta,table,.route,.gains{font-family:Inter,system-ui,sans-serif}
+.meta{font-size:14px;color:var(--mute);margin:0 0 14px}
+.meta b{color:var(--acc);font-weight:600}
+h1{font-weight:500;font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:40em;margin:0}
+h2{font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+h3{font:600 16px/1.4 Inter,system-ui,sans-serif;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--acc);text-underline-offset:3px}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--tint);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+sup a{font:600 12px Inter,sans-serif;text-decoration:none;margin-left:1px}
+.fig{position:relative;height:290px;margin-top:28px;border-top:1px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px}
+.cap{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--mute);margin:8px 0 0;max-width:46em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:26px}
+.figs div{padding:16px 18px 16px 0}
+.figs div+div{border-left:1px solid var(--rule);padding-left:18px}
+.figs b{display:block;font-weight:600;font-size:clamp(30px,3.6vw,40px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs .s b{color:var(--sec)}
+.figs span{font-size:14px;line-height:1.35;display:block;margin-top:6px;color:var(--mute)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 56px;border-top:1px solid var(--rule)}
+@media(min-width:1000px){.sec{grid-template-columns:minmax(0,680px) minmax(0,280px);justify-content:space-between}}
+.note{font-size:14px;line-height:1.5;border-left:2px solid var(--acc);padding:2px 0 2px 14px;align-self:start;margin-top:6px}
+.note.s{border-color:var(--sec)}
+.note b{display:block;margin-bottom:4px}
+.do{list-style:none;padding:0;margin:8px 0 0}
+.do li{padding:10px 0 10px 30px;border-bottom:1px solid var(--rule);position:relative}
+.do li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:12px;border:2px solid var(--acc);border-radius:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 16px}
+th{text-align:left;font-weight:600;border-bottom:1px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.gains{margin:10px 0 18px}
+.g{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.g i{display:block;height:10px;background:var(--acc);border-radius:1px}
+.g em{font-style:normal;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 10px;position:relative}
+.route div{padding:26px 10px 0 0;position:relative;font-size:14px;line-height:1.4}
+.route div::before{content:"";position:absolute;top:6px;left:0;right:0;height:3px;background:var(--acc)}
+.route div::after{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.route div.f::before{background:repeating-linear-gradient(90deg,var(--acc) 0 6px,transparent 6px 11px)}
+.route div.f::after{border-style:dashed}
+.route b{display:block;font-size:15px}
+.src{font:14px/1.5 Inter,system-ui,sans-serif;padding-left:22px;margin:6px 0 0}
+.src li{margin-bottom:5px;overflow-wrap:anywhere}
+.back{font:14px Inter,system-ui,sans-serif;padding-block:16px 0}
+.back a{color:var(--mute)}
+@media(max-width:700px){.route{grid-template-columns:minmax(0,1fr)}.route div{padding:0 0 16px 30px}.route div::before{top:0;bottom:0;left:6px;right:auto;width:3px;height:auto}.g{grid-template-columns:minmax(0,1fr) auto}.g i{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.figs div+div{border-left:0;padding-left:0}.figs div{border-bottom:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<nav class="band back"><a href="https://adrien-chinour.github.io/veille/">Toutes les veilles</a></nav>
+<header class="band"><div class="wrap">
+  <p class="meta"><b>Veille</b> React et Next.js, de décembre 2025 à décembre 2026. Rédigée le 1er décembre 2026.</p>
+  <h1>React 19.3 et Next.js 16.4 : un an de nouveautés sans version majeure</h1>
+  <p class="lede">React est en 19.3 et Next.js en 16.4. Les numéros de version bougent peu ; le cache par défaut de Next.js, les animations natives de React et une série de failles critiques dans les Server Components changent davantage la façon de travailler.</p>
+  <div class="fig" id="tl" role="img" aria-label="Frise de décembre 2025 à décembre 2026 : versions de React, de Next.js et bulletins de sécurité"></div>
+  <p class="cap">Versions mineures en grand, correctifs en petit. Chaque marque rouge est un bulletin de sécurité Next.js ; ceux de décembre 2025 portent sur les failles React Server Components, publiées le même jour par React.<sup><a href="#s6">6</a></sup></p>
+  <div class="figs">
+    <div><b>19.3.1</b><span>dernière version de React (14 oct. 2026)<sup><a href="#s5">5</a></sup></span></div>
+    <div><b>16.4.6</b><span>dernière version de Next.js (9 nov. 2026)<sup><a href="#s10">10</a></sup></span></div>
+    <div class="s"><b>10,0</b><span>score CVSS de la faille RSC de décembre 2025<sup><a href="#s2">2</a></sup></span></div>
+    <div class="s"><b>8</b><span>bulletins de sécurité Next.js en douze mois<sup><a href="#s6">6</a></sup></span></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Ce qu'il faut faire sur un projet existant</h2>
+    <ul class="do">
+      <li>Vérifier que <code>react-server-dom-*</code> est au moins en 19.0.4, 19.1.5 ou 19.2.4 : les premiers correctifs de décembre étaient incomplets.<sup><a href="#s3">3</a></sup></li>
+      <li>Passer Next.js sur le dernier correctif de sa branche ; un bulletin de sécurité est sorti presque chaque mois depuis juillet.<sup><a href="#s6">6</a></sup></li>
+      <li>Activer le React Compiler (version 1.0 d'octobre 2025, à vérifier, voir plus bas) et retirer progressivement les <code>useMemo</code> et <code>useCallback</code> écrits à la main.</li>
+      <li>Prévoir la migration vers Cache Components : c'est le défaut des nouveaux projets depuis 16.4 et ce sera le défaut de Next.js 17.<sup><a href="#s9">9</a></sup></li>
+    </ul>
+  </div>
+  <aside class="note s"><b>Pourquoi c'est urgent</b>CVE-2025-55182 permet d'exécuter du code à distance sans authentification sur toute application qui utilise les Server Components : Next.js, React Router, Waku, Parcel, Vite.<sup><a href="#s2">2</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Le point de départ : octobre 2025</h2>
+    <p>La période commence juste après deux sorties qui fixent encore le cadre. <b>React 19.2</b> a apporté <code>&lt;Activity&gt;</code>, <code>useEffectEvent</code> et <code>cacheSignal</code>. Le <b>React Compiler 1.0</b> mémoïse automatiquement les composants.</p>
+    <p><b>Next.js 16</b> a été le vrai saut majeur : Turbopack par défaut, Cache Components avec la directive <code>"use cache"</code>, <code>middleware.ts</code> renommé <code>proxy.ts</code>, <code>params</code> et <code>searchParams</code> obligatoirement asynchrones, <code>next lint</code> supprimé.</p>
+  </div>
+  <aside class="note"><b>À vérifier</b>Ce rappel date d'avant la période étudiée et n'a pas été revérifié sur les sources de cette veille.</aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>React 19.3 stabilise les animations et les Fragment Refs</h2>
+    <p>Sortie le 9 septembre 2026, la 19.3 rend stables deux API présentées comme expérimentales un an plus tôt.<sup><a href="#s1">1</a></sup></p>
+    <h3><code>&lt;ViewTransition&gt;</code></h3>
+    <p>Les transitions de vue du navigateur pilotées par React, pour le DOM seulement. <code>addTransitionType</code> choisit l'animation selon la cause (page suivante, précédente). Un Suspense enveloppé dans <code>&lt;ViewTransition&gt;</code> anime le passage du fallback au contenu.</p>
+    <h3>Fragment Refs</h3>
+    <p>Un <code>ref</code> posé sur <code>&lt;Fragment&gt;</code> donne un <code>FragmentInstance</code> : <code>focus</code>, <code>addEventListener</code>, <code>observeUsing</code>, <code>scrollIntoView</code> sur tous les enfants, sans élément enveloppant.</p>
+    <h3>Le reste</h3>
+    <p><code>use(browser())</code> exclut un composant du rendu serveur. Un Server Component rend directement un Context importé d'un module <code>'use client'</code>. En Strict Mode, les Effects sont aussi exécutés deux fois pendant l'hydratation, ce qui peut faire apparaître des bugs jusque-là masqués.</p>
+  </div>
+  <aside class="note"><b>Gouvernance</b>Depuis le 24 février 2026, React, React Native et JSX appartiennent à la React Foundation, hébergée par la Linux Foundation, et non plus à Meta.<sup><a href="#s4">4</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Next.js 16.x mise sur la vitesse de l'outillage</h2>
+    <p>Quatre versions mineures en douze mois, sans changement cassant annoncé. Les gains les plus visibles concernent le développement et la CI.<sup><a href="#s7">7</a>,<a href="#s8">8</a>,<a href="#s9">9</a></sup></p>
+    <div class="gains" id="gains"></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Version</th><th>Date</th><th>Ce qui compte</th></tr></thead>
+      <tbody>
+        <tr><td class="n">16.1</td><td class="n">18 déc. 2025</td><td>Cache Turbopack sur disque en développement, nouvel analyseur de bundle.<sup><a href="#s6">6</a></sup></td></tr>
+        <tr><td class="n">16.2</td><td class="n">18 mars 2026</td><td>Adapters stables pour héberger hors Vercel, <code>next start --inspect</code>, <code>transitionTypes</code> sur <code>&lt;Link&gt;</code>.</td></tr>
+        <tr><td class="n">16.3</td><td class="n">3 août 2026</td><td>Instant Navigations en option, <code>next/root-params</code>, TypeScript 7, bloc <code>AGENTS.md</code> tenu à jour par <code>next dev</code>.</td></tr>
+        <tr><td class="n">16.4</td><td class="n">6 oct. 2026</td><td>Cache Components par défaut dans <code>create-next-app</code>, <code>ensureStatic</code>, <code>next upgrade --agent</code>, React 19.3.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <aside class="note"><b>Hébergement</b>Les Adapters stables de 16.2 et le travail avec OpenNext rendent le déploiement hors Vercel officiellement pris en charge.<sup><a href="#s7">7</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Cache Components passe d'option à défaut</h2>
+    <p>Le modèle de cache de Next.js converge vers un seul mécanisme. Chaque version l'a rapproché du comportement par défaut.</p>
+    <div class="route">
+      <div><b>16.0</b>Introduit, activé par <code>cacheComponents</code></div>
+      <div><b>16.3</b>Instant Navigations construit dessus</div>
+      <div><b>16.4</b>Défaut des nouveaux projets</div>
+      <div class="f"><b>17</b>Défaut pour tous, annoncé sans date</div>
+    </div>
+    <p><code>ensureStatic</code> fait échouer le build si une route censée rester statique devient dynamique. Les nouvelles fonctions <code>navigation()</code> et <code>prefetch()</code> de <code>next/cache</code> contrôlent ce qui part dans un préchargement.<sup><a href="#s9">9</a></sup></p>
+  </div>
+  <aside class="note"><b>Next.js 17</b>Aucune annonce de version ni de bêta au 1er décembre 2026 ; seul le billet 16.4 le mentionne.</aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Sources</h2>
+    <ol class="src">
+      <li id="s1"><a href="https://react.dev/blog/2026/09/09/react-19-3">React 19.3</a>, react.dev, 9 sept. 2026</li>
+      <li id="s2"><a href="https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components">Critical Security Vulnerability in React Server Components</a>, react.dev, 3 déc. 2025</li>
+      <li id="s3"><a href="https://react.dev/blog/2025/12/11/denial-of-service-and-source-code-exposure-in-react-server-components">Denial of Service and Source Code Exposure in RSC</a>, react.dev, 11 déc. 2025, mis à jour le 26 janv. 2026</li>
+      <li id="s4"><a href="https://react.dev/blog/2026/02/24/the-react-foundation">The React Foundation</a>, react.dev, 24 févr. 2026</li>
+      <li id="s5"><a href="https://versionlog.com/react/">React Latest Version</a>, VersionLog (version 19.3.1, non vérifiée sur npm)</li>
+      <li id="s6"><a href="https://nextjs.org/blog">Next.js Blog</a>, index des billets et bulletins de sécurité</li>
+      <li id="s7"><a href="https://nextjs.org/blog/next-16-2">Next.js 16.2</a>, 18 mars 2026</li>
+      <li id="s8"><a href="https://nextjs.org/blog/next-16-3">Next.js 16.3</a>, 3 août 2026</li>
+      <li id="s9"><a href="https://nextjs.org/blog/next-16-4">Next.js 16.4</a>, 6 oct. 2026</li>
+      <li id="s10"><a href="https://en.wikipedia.org/wiki/Next.js">Next.js</a>, Wikipédia (version 16.4.6, non vérifiée sur npm)</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const EVENTS=[
+  {lane:0,d:"2026-02-24",t:"Fondation",k:"o"},
+  {lane:0,d:"2026-09-09",t:"19.3",k:"M"},
+  {lane:0,d:"2026-10-14",t:"19.3.1",k:"p"},
+  {lane:1,d:"2025-12-18",t:"16.1",k:"M"},
+  {lane:1,d:"2026-03-18",t:"16.2",k:"M"},
+  {lane:1,d:"2026-08-03",t:"16.3",k:"M"},
+  {lane:1,d:"2026-10-06",t:"16.4",k:"M"},
+  {lane:1,d:"2026-11-09",t:"16.4.6",k:"p"},
+  ...["2025-12-03","2025-12-11","2026-07-20","2026-08-25","2026-09-22","2026-09-30","2026-10-14","2026-11-03"].map(d=>({lane:2,d,k:"s"}))
+];
+const LANES=["React","Next.js","Sécurité"];
+const START=new Date("2025-12-01"),END=new Date("2026-12-01");
+const MONTHS=["déc.","janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const GAINS=[
+  {l:"Démarrage de next dev",v:87,t:"−87 %",n:"16.2"},
+  {l:"Mémoire en développement",v:90,t:"jusqu'à −90 %",n:"16.3"},
+  {l:"Taille du cache disque Turbopack",v:22,t:"−20 à 25 %",n:"16.4"},
+  {l:"Rendu HTML des RSC",v:42,t:"+25 à 60 % de vitesse",n:"16.2"},
+  {l:"Requêtes SSR sous charge",v:22,t:"jusqu'à +22 %",n:"16.3"}
+];
+document.getElementById("gains").innerHTML=GAINS.map(g=>`<div class="g"><span>${g.l} <span style="color:var(--mute)">(${g.n})</span></span><i style="width:${g.v}%"></i><em>${g.t}</em></div>`).join("");
+const s=document.getElementById("tl");
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<620,L=narrow?72:96,R=narrow?14:28,T=34,B=34;
+  const x=d=>L+(new Date(d)-START)/(END-START)*(W-L-R);
+  const lh=(H-T-B)/3,y=i=>T+lh*i+lh/2;
+  let o="";
+  LANES.forEach((n,i)=>{o+=`<line x1="${L}" x2="${W-R}" y1="${y(i)}" y2="${y(i)}" stroke="var(--rule)" stroke-width="${i==2?8:2}" stroke-linecap="round"/><text x="0" y="${y(i)+5}" fill="${i==2?"var(--sec)":"var(--ink)"}" font-weight="600">${n}</text>`;});
+  MONTHS.forEach((m,i)=>{if(narrow&&i%3)return;const d=new Date(2025,11+i,1),xx=L+(d-START)/(END-START)*(W-L-R);o+=`<line x1="${xx}" x2="${xx}" y1="${T-6}" y2="${H-B+4}" stroke="var(--rule)"/><text x="${xx}" y="${H-10}" fill="var(--mute)" text-anchor="${i==12?"end":"middle"}">${m}${i==1||i==0?(i?" 26":" 25"):""}</text>`;});
+  EVENTS.forEach(e=>{
+    const xx=x(e.d),yy=y(e.lane),c=e.lane==0?"var(--acc)":"var(--ink)";
+    if(e.k=="s"){o+=`<rect x="${xx-2}" y="${yy-11}" width="4" height="22" rx="1" fill="var(--sec)"><title>Bulletin de sécurité Next.js, ${e.d}</title></rect>`;return;}
+    if(e.k=="o"){o+=`<rect x="${xx-6}" y="${yy-6}" width="12" height="12" transform="rotate(45 ${xx} ${yy})" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`;}
+    else o+=`<circle cx="${xx}" cy="${yy}" r="${e.k=="M"?8:4.5}" fill="${e.k=="M"?c:"var(--bg)"}" stroke="${c}" stroke-width="2"/>`;
+    if(narrow&&e.k!="M")return;
+    o+=`<text x="${xx}" y="${yy-15}" text-anchor="${xx>W-R-30?"end":"middle"}" fill="${c}" font-weight="${e.k=="M"?600:400}">${e.t}</text>`;
+  });
+  const a=x("2025-12-03"),ay=y(2);
+  if(!narrow)o+=`<line x1="${a+4}" y1="${ay+8}" x2="${a+22}" y2="${ay+22}" stroke="var(--sec)"/><text x="${a+26}" y="${ay+27}" fill="var(--sec)">RCE, CVSS 10</text>`;
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" font-family="Inter,system-ui,sans-serif">${o}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
