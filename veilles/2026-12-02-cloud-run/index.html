@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veille Cloud Run 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a tech watch article, read on its own, calm and dense
+   IDEA a technical journal page: one reading column, full-width infographics, margin notes
+   PICTURE the year's timeline at true time scale, three lanes (GA, Preview, security)
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for releases and accent, red #d7263d for security and breaking changes only; night #0d0e18
+   TYPE Spectral 500 headings + Spectral body, Inter for figures, captions and infographics
+   LAYOUT title and lede up to 760px, full-width timeline below, key figures in one ruled row; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e7ef);--mute:light-dark(#5b5d68,#9c9eb0);--rule:light-dark(#e3e3ea,#262838);--acc:light-dark(#1d2bd8,#8a93ff);--sec:light-dark(#d7263d,#ff6b7c);--tint:light-dark(#f2f3fd,#151733);--soft:light-dark(#b9befa,#3b4290)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Spectral,Georgia,serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.sans,.fig,.figs,.note,.meta,table,.route,.dumb{font-family:Inter,system-ui,sans-serif}
+.meta{font-size:14px;color:var(--mute);margin:0 0 14px}
+.meta b{color:var(--acc);font-weight:600}
+h1{font-weight:500;font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:40em;margin:0}
+h2{font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+h3{font:600 16px/1.4 Inter,system-ui,sans-serif;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--acc);text-underline-offset:3px}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--tint);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+sup a{font:600 12px Inter,sans-serif;text-decoration:none;margin-left:1px}
+.fig{position:relative;height:300px;margin-top:28px;border-top:1px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px}
+.cap{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--mute);margin:8px 0 0;max-width:46em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:26px}
+.figs div{padding:16px 18px 16px 0}
+.figs div+div{border-left:1px solid var(--rule);padding-left:18px}
+.figs b{display:block;font-weight:600;font-size:clamp(30px,3.6vw,40px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs .s b{color:var(--sec)}
+.figs span{font-size:14px;line-height:1.35;display:block;margin-top:6px;color:var(--mute)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 56px;border-top:1px solid var(--rule)}
+@media(min-width:1000px){.sec{grid-template-columns:minmax(0,680px) minmax(0,280px);justify-content:space-between}}
+.note{font-size:14px;line-height:1.5;border-left:2px solid var(--acc);padding:2px 0 2px 14px;align-self:start;margin-top:6px}
+.note.s{border-color:var(--sec)}
+.note b{display:block;margin-bottom:4px}
+.do{list-style:none;padding:0;margin:8px 0 0}
+.do li{padding:10px 0 10px 30px;border-bottom:1px solid var(--rule);position:relative}
+.do li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:12px;border:2px solid var(--acc);border-radius:2px}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 10px}
+.route div{padding:26px 10px 0 0;position:relative;font-size:14px;line-height:1.4}
+.route div::before{content:"";position:absolute;top:6px;left:0;right:0;height:3px;background:var(--sec)}
+.route div::after{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--sec)}
+.route div.now::after{background:var(--sec)}
+.route div.f::before{background:repeating-linear-gradient(90deg,var(--sec) 0 6px,transparent 6px 11px)}
+.route div.f::after{border-style:dashed}
+.route b{display:block;font-size:15px}
+.dumb{margin:14px 0 8px;font-size:14px}
+.dr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.dt{position:relative;height:14px}
+.dt .l{position:absolute;top:6px;height:2px;background:var(--acc)}
+.dt .p,.dt .g{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--acc)}
+.dt .p{background:var(--bg)}.dt .g{background:var(--acc)}
+.dr em{font-style:normal;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;color:var(--mute);font-size:13px;padding-top:4px}
+.dx div{position:relative;height:18px}
+.dx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:6px 0 16px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:50%;border:2px solid var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 32px;font-size:15px}
+.cols ul{margin:0 0 12px;padding-left:18px}
+.src{font:14px/1.5 Inter,system-ui,sans-serif;padding-left:22px;margin:6px 0 0}
+.src li{margin-bottom:5px;overflow-wrap:anywhere}
+.back{font:14px Inter,system-ui,sans-serif;padding-block:16px 0}
+.back a{color:var(--mute)}
+@media(max-width:700px){.route{grid-template-columns:minmax(0,1fr)}.route div{padding:0 0 16px 30px}.route div::before{top:0;bottom:0;left:6px;right:auto;width:3px;height:auto}.dr,.dx{grid-template-columns:minmax(0,1fr) auto}.dr .dt{grid-column:1/-1;grid-row:2}.dx span:first-child{display:none}.dx div{grid-column:1/-1}}
+@media(max-width:600px){.figs div+div{border-left:0;padding-left:0}.figs div{border-bottom:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<nav class="band back"><a href="https://adrien-chinour.github.io/veille/">Toutes les veilles</a></nav>
+<header class="band"><div class="wrap">
+  <p class="meta"><b>Veille</b> Cloud Run (Google Cloud), de janvier à décembre 2026. Rédigée le 2 décembre 2026.</p>
+  <h1>Cloud Run s'ouvre aux agents IA : GPU Blackwell, sandboxes et instances de longue durée</h1>
+  <p class="lede">En 2026, Cloud Run ajoute le GPU RTX PRO 6000, un serveur MCP, des sandboxes pour le code généré et des instances qui tournent jusqu'à sept jours. Il gagne aussi les plafonds de dépense, les jobs différés moins chers et le multi-région avec bascule automatique.</p>
+  <div class="fig" id="tl" role="img" aria-label="Frise de janvier à décembre 2026 : passages en GA, en Preview et bulletins de sécurité concernant Cloud Run"></div>
+  <p class="cap">Chaque point est une date de release notes Cloud Run ou Cloud Run functions, classée par statut. En rouge, les bulletins de sécurité qui concernent Cloud Run et la mise à jour de sécurité des runtimes du 24 octobre. Aucune entrée en mai.<sup><a href="#s1">1</a>,<a href="#s11">11</a>,<a href="#s13">13</a></sup></p>
+  <div class="figs">
+    <div><b>50</b><span>entrées de release notes : 22 GA, 28 Preview<sup><a href="#s1">1</a></sup></span></div>
+    <div><b>7 jours</b><span>d'exécution continue pour une Cloud Run instance<sup><a href="#s6">6</a></sup></span></div>
+    <div><b>−30 %</b><span>sur le prix CPU des jobs à exécution différée<sup><a href="#s4">4</a></sup></span></div>
+    <div class="s"><b>3</b><span>bulletins critiques touchant Cloud Run : PHP deux fois, JDK<sup><a href="#s13">13</a></sup></span></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Ce qu'il faut faire sur un projet existant</h2>
+    <ul class="do">
+      <li>Reconstruire et redéployer : tous les runtimes et les stacks google-22 et google-24 ont reçu une mise à jour de sécurité le 24 octobre, puis PHP et Java ont eu des correctifs critiques en novembre.<sup><a href="#s1">1</a>,<a href="#s13">13</a></sup></li>
+      <li>Sur une image personnalisée, retirer les racines emSign du magasin de confiance (compromission de l'autorité eMudhra), puis reconstruire.<sup><a href="#s13">13</a></sup></li>
+      <li>Quitter Node.js 20, retiré le 30 octobre, et préparer la sortie de PHP 8.2, déprécié le 31 décembre ; Python 3.10 et .NET 8 sont dépréciés aussi.<sup><a href="#s10">10</a></sup></li>
+      <li>Poser un plafond de dépense : les plafonds budgétaires qui mettent les workloads en pause sont en GA depuis le 12 octobre.<sup><a href="#s1">1</a></sup></li>
+    </ul>
+  </div>
+  <aside class="note"><b>Point de départ</b>Fin 2025 : Python 3.14 et Java 25 en GA, runtime osonly24 en Preview.<sup><a href="#s1">1</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Les agents deviennent un cas d'usage de premier plan</h2>
+    <p>Le <b>serveur MCP distant</b> de Cloud Run est en GA depuis le 15 avril. Les <b>sandboxes</b> (Preview, 8 juillet) exécutent du code non fiable, par exemple produit par un agent, dans les services, les jobs et les worker pools ; des modèles de sandbox avec leur propre image ont suivi en novembre.<sup><a href="#s1">1</a></sup></p>
+    <p>Les <b>Cloud Run instances</b> (Preview, 25 août) sont une nouvelle ressource : une seule instance adressable, sans autoscaling, avec une URL HTTPS stable, qui tourne jusqu'à sept jours et peut être mise en pause. Une instance de 1 vCPU et 1 Gio pendant 30 jours coûte 5,70 $.<sup><a href="#s1">1</a>,<a href="#s6">6</a></sup></p>
+    <h3>GPU</h3>
+    <p>La RTX PRO 6000 Blackwell est en GA depuis le 13 avril : 96 Go de mémoire GPU, jusqu'à 44 vCPU et 176 Go de RAM, dans quatre régions dont europe-west4. Les GPU fractionnés (18 nov.) et les jobs GPU de 12 heures (30 oct.) sont en Preview.<sup><a href="#s1">1</a>,<a href="#s7">7</a>,<a href="#s9">9</a></sup></p>
+  </div>
+  <aside class="note"><b>Next '26</b>Google annonce que le nombre de développeurs actifs sur Cloud Run a doublé en un an.<sup><a href="#s3">3</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Les jobs différés et les worker pools coûtent moins cher</h2>
+    <p>Prix du CPU en us-central1, en dollars par vCPU-seconde. Les prix des jobs différés sont dynamiques et peuvent changer au plus une fois tous les 30 jours.<sup><a href="#s4">4</a></sup></p>
+    <div class="dumb" id="price"></div>
+    <p>Les worker pools, pour le travail en arrière-plan sans requêtes HTTP, sont en GA depuis le 14 avril ; leur autoscaling CPU est en Preview depuis le 18 novembre. Les CUD flexibles Compute couvrent Cloud Run sur tous les comptes de facturation depuis février.<sup><a href="#s1">1</a></sup></p>
+  </div>
+  <aside class="note"><b>Limites</b>8 vCPU et 32 Gio par instance hors GPU, requêtes de 60 min, tâches de job de 7 jours ou 12 h avec GPU, 100 instances par région par défaut.<sup><a href="#s5">5</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Le réseau se passe de load balancer</h2>
+    <p>Identity-Aware Proxy se configure directement sur Cloud Run, sans load balancer, en GA depuis le 13 mars. Les URL <code>*.cloud.run</code> (Preview, 28 sept.) remplacent un domaine personnalisé sans DNS ni coût. Le multi-région avec bascule et retour automatiques est en GA depuis le 29 juin, avec les sondes de disponibilité HTTP et gRPC.<sup><a href="#s1">1</a>,<a href="#s8">8</a></sup></p>
+    <p>En Preview en fin d'année : Direct VPC ingress pour les instances, ambient networking (un sidecar Envoy géré par instance), express links entre services, SSH vers les instances et analyse de vulnérabilités des images.<sup><a href="#s1">1</a></sup></p>
+  </div>
+  <aside class="note"><b>Cloud Run functions</b>L'outil de mise à niveau des fonctions 1st gen est en GA depuis le 10 août, sans date limite de migration publiée.<sup><a href="#s11">11</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Les runtimes tournent vite</h2>
+    <p>Dépréciation puis retrait des runtimes, de 2026 à 2027. Depuis Go 1.26, le support suit le cycle de publication de Go.<sup><a href="#s1">1</a>,<a href="#s10">10</a></sup></p>
+    <div class="dumb" id="rt"></div>
+    <div class="key"><span><i></i>Dépréciation</span><span><i style="background:var(--sec);border-color:var(--sec)"></i>Retrait</span></div>
+    <p>Ajoutés en 2026 : .NET 10, PHP 8.5, Go 1.26 et 1.27, Ruby 4.0, Node.js 26 et Python 3.15. L'environnement d'exécution gen1 n'a pas d'avis de dépréciation.<sup><a href="#s1">1</a>,<a href="#s12">12</a></sup></p>
+  </div>
+  <aside class="note"><b>Déploiement</b>Déploiement depuis un fichier Compose et import d'images depuis GitHub Container Registry, en GA.<sup><a href="#s1">1</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Sources</h2>
+    <ol class="src">
+      <li id="s1"><a href="https://docs.cloud.google.com/run/docs/release-notes">Cloud Run release notes</a>, Google Cloud</li>
+      <li id="s2"><a href="https://cloud.google.com/blog/products/serverless">Blog serverless</a>, Google Cloud</li>
+      <li id="s3"><a href="https://cloud.google.com/blog/products/serverless/whats-new-for-cloud-run-at-next26">What's new for Cloud Run at Next '26</a>, 22 avr. 2026</li>
+      <li id="s4"><a href="https://cloud.google.com/run/pricing">Cloud Run pricing</a>, Google Cloud</li>
+      <li id="s5"><a href="https://docs.cloud.google.com/run/quotas">Cloud Run quotas</a>, Google Cloud</li>
+      <li id="s6"><a href="https://cloud.google.com/blog/products/serverless/introducing-cloud-run-instances">Deploy personal AI agents with Cloud Run instances</a>, 28 août 2026</li>
+      <li id="s7"><a href="https://cloud.google.com/blog/products/serverless/cloud-run-supports-nvidia-rtx-6000-pro-gpus-for-ai-workloads">NVIDIA RTX PRO 6000 on Cloud Run</a>, 3 févr. 2026</li>
+      <li id="s8"><a href="https://cloud.google.com/blog/products/serverless/cloud-run-multi-region-services-enhanced-for-high-availability">Multi-region Cloud Run services</a>, 21 juil. 2026</li>
+      <li id="s9"><a href="https://docs.cloud.google.com/run/docs/configuring/services/gpu">GPU support for services</a>, Google Cloud</li>
+      <li id="s10"><a href="https://docs.cloud.google.com/run/docs/runtime-support">Runtime support</a>, Google Cloud</li>
+      <li id="s11"><a href="https://docs.cloud.google.com/functions/docs/release-notes">Cloud Run functions release notes</a>, Google Cloud</li>
+      <li id="s12"><a href="https://docs.cloud.google.com/run/docs/configuring/execution-environments">Execution environments</a>, Google Cloud</li>
+      <li id="s13"><a href="https://docs.cloud.google.com/support/bulletins">Security bulletins</a>, Google Cloud</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const GA=[["2026-01-13"],["2026-01-22"],["2026-02-11"],["2026-02-17"],["2026-02-18"],["2026-02-24"],["2026-02-27"],["2026-03-12"],["2026-03-13","IAP sans LB",1],["2026-03-17"],["2026-03-25"],["2026-04-13","GPU Blackwell"],["2026-04-14","Worker pools",1],["2026-04-15"],["2026-06-29","Multi-région"],["2026-07-14"],["2026-08-10"],["2026-09-01"],["2026-09-29"],["2026-10-12","Plafonds de dépense",1],["2026-11-04"],["2026-11-23"]];
+const PREVIEW=[["2026-01-06"],["2026-01-27"],["2026-02-02"],["2026-02-19"],["2026-02-24","MCP"],["2026-03-03"],["2026-04-16"],["2026-04-20"],["2026-07-08","Sandboxes"],["2026-07-27"],["2026-08-05"],["2026-08-19"],["2026-08-25","Instances",1],["2026-09-01"],["2026-09-08"],["2026-09-28"],["2026-10-07"],["2026-10-22"],["2026-10-30"],["2026-11-02"],["2026-11-09"],["2026-11-13"],["2026-11-16"],["2026-11-18","GPU fractionnés",1]];
+const SECU=[["2026-08-25","Next.js"],["2026-10-21","PHP",1],["2026-10-23"],["2026-10-24"],["2026-11-17","JDK"],["2026-11-20","PHP",1]];
+const EVENTS=[...GA.map(([d,t,b])=>({lane:0,d,t,b,k:"g"})),...PREVIEW.map(([d,t,b])=>({lane:1,d,t,b,k:"p"})),...SECU.map(([d,t,b])=>({lane:2,d,t,b,k:"s"}))];
+const LANES=["GA","Preview","Sécurité"];
+const START=new Date("2026-01-01"),END=new Date("2026-12-01");
+const MONTHS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const PRICES=[["Service ou job","0,000018",18],["Job différé","0,0000126",12.6],["Worker pool","0,000011244",11.244]];
+document.getElementById("price").innerHTML=PRICES.map(([l,t,v])=>`<div class="dr"><span>${l}</span><div class="dt"><span class="l" style="left:0;top:2px;height:10px;width:${(v/18*100).toFixed(1)}%"></span></div><em>${t} $</em></div>`).join("");
+const RT=[["PHP 8.1",null,"2026-06-30"],["Node.js 20","2026-04-30","2026-10-30"],["Ruby 3.2","2026-03-31","2026-09-30"],["Go 1.23","2026-02-21","2026-08-21"],["Go 1.24","2026-09-02","2027-03-02"],["Python 3.10","2026-10-04","2027-04-04"],[".NET 8","2026-11-10","2027-05-10"],["PHP 8.2","2026-12-31","2027-06-30"],["Node.js 22","2027-04-30","2027-10-31"]];
+const R0=new Date("2026-01-01"),R1=new Date("2027-12-01"),rp=d=>((new Date(d)-R0)/(R1-R0)*100).toFixed(2);
+const fmt=d=>{const x=new Date(d);return MONTHS[x.getMonth()]+" "+String(x.getFullYear()).slice(2)};
+document.getElementById("rt").innerHTML=RT.map(([l,a,b])=>`<div class="dr"><span>${l}</span><div class="dt">${a?`<span class="l" style="left:${rp(a)}%;width:${(rp(b)-rp(a)).toFixed(2)}%;background:var(--sec)"></span><span class="p" style="left:${rp(a)}%;border-color:var(--sec)"></span>`:""}<span class="g" style="left:${rp(b)}%;background:var(--sec);border-color:var(--sec)"></span><span style="position:absolute;top:-1px;bottom:-1px;left:${rp("2026-12-01")}%;border-left:2px dashed var(--ink)"></span></div><em>${fmt(b)}</em></div>`).join("")
+  +`<div class="dx"><span></span><div>${["2026-01-01","2026-07-01","2027-01-01","2027-07-01"].map((d,i)=>`<span style="left:${rp(d)}%;${i==0?"transform:none":""}">${fmt(d)}</span>`).join("")}</div><span></span></div>`;
+const s=document.getElementById("tl");
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<620,L=narrow?64:84,R=narrow?14:28,T=34,B=34;
+  const x=d=>L+(new Date(d)-START)/(END-START)*(W-L-R);
+  const lh=(H-T-B)/3,y=i=>T+lh*i+lh/2;
+  let o="";
+  LANES.forEach((n,i)=>{o+=`<line x1="${L}" x2="${W-R}" y1="${y(i)}" y2="${y(i)}" stroke="var(--rule)" stroke-width="${i==2?8:2}" stroke-linecap="round"/><text x="0" y="${y(i)+5}" fill="${i==2?"var(--sec)":"var(--ink)"}" font-weight="600">${n}</text>`;});
+  MONTHS.forEach((m,i)=>{if(narrow&&i%3)return;const xx=x(new Date(2026,i,1));o+=`<line x1="${xx}" x2="${xx}" y1="${T-6}" y2="${H-B+4}" stroke="var(--rule)"/><text x="${xx}" y="${H-10}" fill="var(--mute)" text-anchor="middle">${m}</text>`;});
+  EVENTS.forEach(e=>{
+    const xx=x(e.d),yy=y(e.lane);
+    if(e.k=="s")o+=`<rect x="${xx-2.5}" y="${yy-11}" width="5" height="22" rx="1" fill="var(--sec)"><title>Sécurité, ${e.d}</title></rect>`;
+    else o+=`<circle cx="${xx}" cy="${yy}" r="6" fill="${e.k=="g"?"var(--acc)":"var(--bg)"}" stroke="var(--acc)" stroke-width="2"><title>${e.k=="g"?"GA":"Preview"}, ${e.d}</title></circle>`;
+    if(!e.t||narrow)return;
+    const ty=e.b?yy+26:yy-15,anchor=xx>W-R-70?"end":xx<L+50?"start":"middle";
+    o+=`<text x="${xx}" y="${ty}" text-anchor="${anchor}" fill="${e.k=="s"?"var(--sec)":"var(--ink)"}">${e.t}</text>`;
+  });
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" font-family="Inter,system-ui,sans-serif">${o}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

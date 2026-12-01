@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veille Load Balancing GCP 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a tech watch article, read on its own, calm and dense
+   IDEA a technical journal page: one reading column, full-width infographics, margin notes
+   PICTURE the year's timeline at true time scale, three lanes (GA, Preview, default changes)
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for releases and accent, red #d7263d for security and breaking changes only; night #0d0e18
+   TYPE Spectral 500 headings + Spectral body, Inter for figures, captions and infographics
+   LAYOUT title and lede up to 760px, full-width timeline below, key figures in one ruled row; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e7ef);--mute:light-dark(#5b5d68,#9c9eb0);--rule:light-dark(#e3e3ea,#262838);--acc:light-dark(#1d2bd8,#8a93ff);--sec:light-dark(#d7263d,#ff6b7c);--tint:light-dark(#f2f3fd,#151733);--soft:light-dark(#b9befa,#3b4290)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Spectral,Georgia,serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.sans,.fig,.figs,.note,.meta,table,.route,.dumb{font-family:Inter,system-ui,sans-serif}
+.meta{font-size:14px;color:var(--mute);margin:0 0 14px}
+.meta b{color:var(--acc);font-weight:600}
+h1{font-weight:500;font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:40em;margin:0}
+h2{font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+h3{font:600 16px/1.4 Inter,system-ui,sans-serif;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--acc);text-underline-offset:3px}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--tint);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+sup a{font:600 12px Inter,sans-serif;text-decoration:none;margin-left:1px}
+.fig{position:relative;height:300px;margin-top:28px;border-top:1px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px}
+.cap{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--mute);margin:8px 0 0;max-width:46em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:26px}
+.figs div{padding:16px 18px 16px 0}
+.figs div+div{border-left:1px solid var(--rule);padding-left:18px}
+.figs b{display:block;font-weight:600;font-size:clamp(30px,3.6vw,40px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs .s b{color:var(--sec)}
+.figs span{font-size:14px;line-height:1.35;display:block;margin-top:6px;color:var(--mute)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 56px;border-top:1px solid var(--rule)}
+@media(min-width:1000px){.sec{grid-template-columns:minmax(0,680px) minmax(0,280px);justify-content:space-between}}
+.note{font-size:14px;line-height:1.5;border-left:2px solid var(--acc);padding:2px 0 2px 14px;align-self:start;margin-top:6px}
+.note.s{border-color:var(--sec)}
+.note b{display:block;margin-bottom:4px}
+.do{list-style:none;padding:0;margin:8px 0 0}
+.do li{padding:10px 0 10px 30px;border-bottom:1px solid var(--rule);position:relative}
+.do li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:12px;border:2px solid var(--acc);border-radius:2px}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 10px}
+.route div{padding:26px 10px 0 0;position:relative;font-size:14px;line-height:1.4}
+.route div::before{content:"";position:absolute;top:6px;left:0;right:0;height:3px;background:var(--sec)}
+.route div::after{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--sec)}
+.route div.now::after{background:var(--sec)}
+.route div.f::before{background:repeating-linear-gradient(90deg,var(--sec) 0 6px,transparent 6px 11px)}
+.route div.f::after{border-style:dashed}
+.route b{display:block;font-size:15px}
+.dumb{margin:14px 0 8px;font-size:14px}
+.dr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.dt{position:relative;height:14px}
+.dt .l{position:absolute;top:6px;height:2px;background:var(--acc)}
+.dt .p,.dt .g{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--acc)}
+.dt .p{background:var(--bg)}.dt .g{background:var(--acc)}
+.dr em{font-style:normal;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;color:var(--mute);font-size:13px;padding-top:4px}
+.dx div{position:relative;height:18px}
+.dx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:6px 0 16px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:50%;border:2px solid var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 32px;font-size:15px}
+.cols ul{margin:0 0 12px;padding-left:18px}
+.src{font:14px/1.5 Inter,system-ui,sans-serif;padding-left:22px;margin:6px 0 0}
+.src li{margin-bottom:5px;overflow-wrap:anywhere}
+.back{font:14px Inter,system-ui,sans-serif;padding-block:16px 0}
+.back a{color:var(--mute)}
+@media(max-width:700px){.route{grid-template-columns:minmax(0,1fr)}.route div{padding:0 0 16px 30px}.route div::before{top:0;bottom:0;left:6px;right:auto;width:3px;height:auto}.dr,.dx{grid-template-columns:minmax(0,1fr) auto}.dr .dt{grid-column:1/-1;grid-row:2}.dx span:first-child{display:none}.dx div{grid-column:1/-1}}
+@media(max-width:600px){.figs div+div{border-left:0;padding-left:0}.figs div{border-bottom:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<nav class="band back"><a href="https://adrien-chinour.github.io/veille/">Toutes les veilles</a></nav>
+<header class="band"><div class="wrap">
+  <p class="meta"><b>Veille</b> Cloud Load Balancing (Google Cloud), de janvier à décembre 2026. Rédigée le 2 décembre 2026.</p>
+  <h1>Les load balancers GCP passent au post-quantique par défaut et généralisent IPv6</h1>
+  <p class="lede">Depuis octobre, l'échange de clés TLS post-quantique est actif par défaut sur les load balancers externes, et les certificats gérés par Google passent de 90 à 45 jours. L'année apporte aussi le routage par regex et par SNI, IPv6 sur les load balancers régionaux et un nouveau load balancer réseau global.</p>
+  <div class="fig" id="tl" role="img" aria-label="Frise de janvier à décembre 2026 : passages en GA, en Preview et changements de comportement par défaut"></div>
+  <p class="cap">Chaque point est une entrée des release notes Cloud Load Balancing, classée par statut. En rouge, les changements de comportement par défaut.<sup><a href="#s1">1</a>,<a href="#s7">7</a></sup></p>
+  <div class="figs">
+    <div><b>43</b><span>entrées de release notes : 16 GA, 21 Preview, 6 autres<sup><a href="#s1">1</a></sup></span></div>
+    <div><b>8</b><span>fonctionnalités passées de Preview à GA dans l'année<sup><a href="#s1">1</a></sup></span></div>
+    <div class="s"><b>45 j</b><span>validité des certificats gérés par Google, contre 90<sup><a href="#s1">1</a>,<a href="#s5">5</a></sup></span></div>
+    <div><b>1 Mo</b><span>taille maximale d'une URL map, contre 64 ou 128 Ko<sup><a href="#s1">1</a></sup></span></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Ce qu'il faut faire sur un projet existant</h2>
+    <ul class="do">
+      <li>Tester les clients TLS anciens ou embarqués : X25519MLKEM768 est négocié par défaut sur les load balancers d'application et les proxy réseau externes. La SSL policy permet de s'en retirer jusqu'en octobre 2027.<sup><a href="#s1">1</a></sup></li>
+      <li>Vérifier que rien n'épingle ou ne surveille la durée des certificats gérés par Google : elle passe progressivement à 45 jours, sans action requise côté renouvellement.<sup><a href="#s1">1</a>,<a href="#s5">5</a></sup></li>
+      <li>Planifier la migration des load balancers classiques vers le global (<code>EXTERNAL</code> vers <code>EXTERNAL_MANAGED</code>) : aucune date de fin n'est publiée, mais les nouveautés les excluent. La migration offre 90 jours de retour arrière.<sup><a href="#s1">1</a>,<a href="#s8">8</a></sup></li>
+      <li>Sur GKE 1.36, les nouveaux Services LoadBalancer internes L4 utilisent le subsetting par NEG par défaut ; les Services existants ne changent pas.<sup><a href="#s7">7</a></sup></li>
+    </ul>
+  </div>
+  <aside class="note s"><b>Aucun bulletin de sécurité</b>Aucun bulletin de 2026 ne vise les load balancers ni Cloud Armor. Pour la faille NGINX HTTP/2 de novembre, Google propose même de placer un load balancer d'application devant NGINX en mitigation.<sup><a href="#s10">10</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Le post-quantique devient obligatoire en trois temps</h2>
+    <p>L'échange de clés hybride X25519MLKEM768 en TLS 1.3 s'applique aux load balancers d'application et aux proxy réseau externes.<sup><a href="#s1">1</a></sup></p>
+    <div class="route">
+      <div><b>Jusqu'en octobre 2026</b>Opt-in</div>
+      <div class="now"><b>Octobre 2026 à octobre 2027</b>Actif par défaut, opt-out possible</div>
+      <div class="f"><b>Après octobre 2027</b>Toujours actif</div>
+    </div>
+    <p>La release note qui annonce l'entrée en phase 2 est datée du 16 novembre, après le début annoncé en octobre. Le profil <code>FIPS_202205</code> et TLS 1.3 minimum sont en GA depuis janvier.<sup><a href="#s1">1</a></sup></p>
+  </div>
+  <aside class="note"><b>Point de départ</b>Fin 2025 : backend mTLS en GA sur les load balancers régionaux, matchers regex en Preview, et rejet par la GFE des méthodes HTTP non conformes à la RFC 9110.<sup><a href="#s1">1</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Huit fonctionnalités vont de la Preview à la GA dans l'année</h2>
+    <p>Écart entre l'annonce en Preview et la disponibilité générale, en jours.<sup><a href="#s1">1</a></sup></p>
+    <div class="dumb" id="dumb"></div>
+    <div class="key"><span><i></i>Preview</span><span><i style="background:var(--acc)"></i>GA</span></div>
+  </div>
+  <aside class="note"><b>En attente de GA</b>Load balancer réseau global, Global Front End, traçage distribué, backends IPv6-only, service rate limiting et la nouvelle console sont encore en Preview au 1er décembre.<sup><a href="#s1">1</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Le routage gagne regex, SNI et un load balancer réseau global</h2>
+    <p>Les matchers et la réécriture d'URL par expression régulière (RE2) sont en GA sur les quatre load balancers d'application depuis octobre. Le routage par SNI en TLS passthrough (<code>TLSRoute</code>) est en GA sur les proxy réseau depuis le 9 novembre, et la GKE Gateway le prend en charge.<sup><a href="#s1">1</a>,<a href="#s7">7</a></sup></p>
+    <p>Le nouveau <b>load balancer réseau passthrough externe global</b> (Preview, 31 juillet) accepte TCP, UDP, ESP, GRE et ICMP, en IPv4 et IPv6, derrière deux IP anycast. Les URL maps peuvent atteindre 1 Mo, sauf sur les load balancers classiques qui restent à 64 Ko.<sup><a href="#s1">1</a></sup></p>
+    <h3>IPv6</h3>
+    <p>Le frontend IPv6 est en GA depuis le 6 novembre sur six load balancers régionaux et cross-region. BYOIP IPv6 est en GA pour le réseau passthrough régional ; les backends IPv6-only sont en Preview.<sup><a href="#s1">1</a></sup></p>
+  </div>
+  <aside class="note"><b>Cloud Run</b>Aucune entrée de 2026 ne concerne les NEG serverless ni Cloud Run.<sup><a href="#s1">1</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Le load balancer devient un point de contrôle pour l'IA</h2>
+    <div class="cols">
+      <div><h3>Autorisation et WAF</h3><ul><li><code>DENY_BY_DEFAULT</code> en GA sur les load balancers régionaux (19 nov.)</li><li>Profil <code>CONTENT_AUTHZ</code>, par exemple contre l'injection de prompt (Preview)</li><li>Cloud Armor : corps inspecté jusqu'à 64 ko, règles CRS 4.22 en GA</li></ul></div>
+      <div><h3>Inférence et agents</h3><ul><li>GKE Inference Gateway : serving désagrégé en GA, TTFT réduit de plus de 35 % selon Google</li><li>Agent Gateway en Preview pour MCP et A2A</li><li>Service Extensions en GA pour Agent Gateway (31 août)</li></ul></div>
+    </div>
+    <p><b>Global Front End</b> (Preview, 19 août) regroupe le load balancer d'application global, Cloud Armor, Cloud CDN et Service Extensions dans un palier de facturation Enterprise ; Google annonçait jusqu'à 15 % de coût total en moins. Aucune grille de prix n'est publiée.<sup><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s3">3</a>,<a href="#s6">6</a></sup></p>
+  </div>
+  <aside class="note"><b>mTLS</b>L'identité de workload gérée pour le backend mTLS est en GA sur les quatre load balancers d'application ; le mTLS frontend accepte des relaxations de validation (EKU absent, SHA-1, certificat expiré).<sup><a href="#s1">1</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Sources</h2>
+    <ol class="src">
+      <li id="s1"><a href="https://cloud.google.com/load-balancing/docs/release-notes">Cloud Load Balancing release notes</a>, Google Cloud</li>
+      <li id="s2"><a href="https://cloud.google.com/service-extensions/docs/release-notes">Service Extensions release notes</a>, Google Cloud</li>
+      <li id="s3"><a href="https://cloud.google.com/armor/docs/release-notes">Cloud Armor release notes</a>, Google Cloud</li>
+      <li id="s4"><a href="https://cloud.google.com/cdn/docs/release-notes">Cloud CDN release notes</a>, Google Cloud</li>
+      <li id="s5"><a href="https://cloud.google.com/certificate-manager/docs/release-notes">Certificate Manager release notes</a>, Google Cloud</li>
+      <li id="s6"><a href="https://cloud.google.com/blog/products/networking/whats-new-in-cloud-networking-at-next26">What's new in cloud networking at Next 26</a>, blog Google Cloud, 22 avr. 2026</li>
+      <li id="s7"><a href="https://cloud.google.com/kubernetes-engine/docs/release-notes">GKE release notes</a>, Google Cloud</li>
+      <li id="s8"><a href="https://docs.cloud.google.com/load-balancing/docs/https/migrate-to-global">Migration du classique vers le global</a>, Google Cloud</li>
+      <li id="s9"><a href="https://cloud.google.com/load-balancing/pricing">Cloud Load Balancing pricing</a>, Google Cloud</li>
+      <li id="s10"><a href="https://cloud.google.com/support/bulletins">Security bulletins</a>, Google Cloud</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const GA=[["2026-01-28","FIPS, TLS 1.3"],["2026-02-23"],["2026-04-05"],["2026-04-30"],["2026-05-21"],["2026-05-22","Traffic duration"],["2026-05-26"],["2026-08-27"],["2026-09-18"],["2026-09-30"],["2026-10-12","Regex"],["2026-10-27"],["2026-11-02"],["2026-11-06","IPv6",1],["2026-11-09"],["2026-11-19"]];
+const PREVIEW=[["2026-01-16"],["2026-01-19"],["2026-01-23"],["2026-03-31","SNI"],["2026-04-10"],["2026-04-22"],["2026-04-27"],["2026-05-26"],["2026-06-01"],["2026-06-30"],["2026-07-20"],["2026-07-27"],["2026-07-31","LB réseau global"],["2026-08-04"],["2026-08-19","Global Front End",1],["2026-08-26"],["2026-09-28"],["2026-10-05"],["2026-10-14"],["2026-11-02","Traçage",1],["2026-11-23"]];
+const BREAK=[["2026-05-01","GKE subsetting"],["2026-10-14","Certificats 45 j",1],["2026-11-16","Post-quantique"]];
+const EVENTS=[...GA.map(([d,t,b])=>({lane:0,d,t,b,k:"g"})),...PREVIEW.map(([d,t,b])=>({lane:1,d,t,b,k:"p"})),...BREAK.map(([d,t,b])=>({lane:2,d,t,b,k:"s"}))];
+const LANES=["GA","Preview","Défauts"];
+const START=new Date("2026-01-01"),END=new Date("2026-12-01");
+const MONTHS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const PAIRS=[
+  ["Workload identity mTLS","2026-01-16","2026-09-18"],
+  ["Buckets régionaux","2026-01-19","2026-04-30"],
+  ["Traffic duration","2026-01-23","2026-05-22"],
+  ["Routage SNI","2026-03-31","2026-11-09"],
+  ["Quota d'URL map","2026-04-27","2026-09-30"],
+  ["IPv6 régional","2026-05-26","2026-11-06"],
+  ["BYOIP IPv6","2026-07-20","2026-08-27"],
+  ["regexRewrite","2026-08-04","2026-10-27"]
+];
+const pc=d=>((new Date(d)-START)/(END-START)*100).toFixed(2),days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+document.getElementById("dumb").innerHTML=PAIRS.map(([l,p,g])=>`<div class="dr"><span>${l}</span><div class="dt"><span class="l" style="left:${pc(p)}%;width:${(pc(g)-pc(p)).toFixed(2)}%"></span><span class="p" style="left:${pc(p)}%"></span><span class="g" style="left:${pc(g)}%"></span></div><em>${days(p,g)} j</em></div>`).join("")
+  +`<div class="dx"><span></span><div>${[0,3,6,9].map(i=>`<span style="left:${pc(new Date(2026,i,1))}%;${i==0?"transform:none":""}">${MONTHS[i]}</span>`).join("")}</div><span></span></div>`;
+const s=document.getElementById("tl");
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<620,L=narrow?64:84,R=narrow?14:28,T=34,B=34;
+  const x=d=>L+(new Date(d)-START)/(END-START)*(W-L-R);
+  const lh=(H-T-B)/3,y=i=>T+lh*i+lh/2;
+  let o="";
+  LANES.forEach((n,i)=>{o+=`<line x1="${L}" x2="${W-R}" y1="${y(i)}" y2="${y(i)}" stroke="var(--rule)" stroke-width="${i==2?8:2}" stroke-linecap="round"/><text x="0" y="${y(i)+5}" fill="${i==2?"var(--sec)":"var(--ink)"}" font-weight="600">${n}</text>`;});
+  MONTHS.forEach((m,i)=>{if(narrow&&i%3)return;const xx=x(new Date(2026,i,1));o+=`<line x1="${xx}" x2="${xx}" y1="${T-6}" y2="${H-B+4}" stroke="var(--rule)"/><text x="${xx}" y="${H-10}" fill="var(--mute)" text-anchor="middle">${m}</text>`;});
+  EVENTS.forEach(e=>{
+    const xx=x(e.d),yy=y(e.lane);
+    if(e.k=="s")o+=`<rect x="${xx-2.5}" y="${yy-11}" width="5" height="22" rx="1" fill="var(--sec)"><title>${e.t}, ${e.d}</title></rect>`;
+    else o+=`<circle cx="${xx}" cy="${yy}" r="6" fill="${e.k=="g"?"var(--acc)":"var(--bg)"}" stroke="var(--acc)" stroke-width="2"><title>${e.k=="g"?"GA":"Preview"}, ${e.d}</title></circle>`;
+    if(!e.t||narrow)return;
+    const ty=e.b?yy+26:yy-15,anchor=xx>W-R-70?"end":xx<L+50?"start":"middle";
+    o+=`<text x="${xx}" y="${ty}" text-anchor="${anchor}" fill="${e.k=="s"?"var(--sec)":"var(--ink)"}">${e.t}</text>`;
+  });
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" font-family="Inter,system-ui,sans-serif">${o}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
