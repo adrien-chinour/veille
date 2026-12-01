@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veille Symfony 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a tech watch article, read on its own, calm and dense
+   IDEA a technical journal page: one reading column, full-width infographics, margin notes
+   PICTURE the year's timeline at true time scale, three lanes (Symfony releases, ecosystem, security advisories sized by count)
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for releases and accent, red #d7263d for security only; night #0d0e18
+   TYPE Spectral 500 headings + Spectral body, Inter for figures, captions and infographics
+   LAYOUT title and lede up to 760px, full-width timeline below, key figures in one ruled row; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e7ef);--mute:light-dark(#5b5d68,#9c9eb0);--rule:light-dark(#e3e3ea,#262838);--acc:light-dark(#1d2bd8,#8a93ff);--sec:light-dark(#d7263d,#ff6b7c);--tint:light-dark(#f2f3fd,#151733);--soft:light-dark(#b9befa,#3b4290)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Spectral,Georgia,serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.sans,.fig,.figs,.note,.meta,table,.sev,.gantt{font-family:Inter,system-ui,sans-serif}
+.meta{font-size:14px;color:var(--mute);margin:0 0 14px}
+.meta b{color:var(--acc);font-weight:600}
+h1{font-weight:500;font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:40em;margin:0}
+h2{font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+h3{font:600 16px/1.4 Inter,system-ui,sans-serif;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--acc);text-underline-offset:3px}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--tint);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+sup a{font:600 12px Inter,sans-serif;text-decoration:none;margin-left:1px}
+.fig{position:relative;height:300px;margin-top:28px;border-top:1px solid var(--ink)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-size:13px}
+.cap{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--mute);margin:8px 0 0;max-width:46em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:26px}
+.figs div{padding:16px 18px 16px 0}
+.figs div+div{border-left:1px solid var(--rule);padding-left:18px}
+.figs b{display:block;font-weight:600;font-size:clamp(30px,3.6vw,40px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs .s b{color:var(--sec)}
+.figs span{font-size:14px;line-height:1.35;display:block;margin-top:6px;color:var(--mute)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 56px;border-top:1px solid var(--rule)}
+@media(min-width:1000px){.sec{grid-template-columns:minmax(0,680px) minmax(0,280px);justify-content:space-between}}
+.note{font-size:14px;line-height:1.5;border-left:2px solid var(--acc);padding:2px 0 2px 14px;align-self:start;margin-top:6px}
+.note.s{border-color:var(--sec)}
+.note b{display:block;margin-bottom:4px}
+.do{list-style:none;padding:0;margin:8px 0 0}
+.do li{padding:10px 0 10px 30px;border-bottom:1px solid var(--rule);position:relative}
+.do li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:12px;border:2px solid var(--acc);border-radius:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 16px}
+th{text-align:left;font-weight:600;border-bottom:1px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.gantt{margin:14px 0 8px;font-size:14px}
+.gr{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.gr b{font-weight:600;font-variant-numeric:tabular-nums}
+.track{position:relative;height:18px}
+.track i{position:absolute;top:0;bottom:0;border-radius:1px}
+.track .a{background:var(--acc)}
+.track .s{background:var(--soft)}
+.track .now{position:absolute;top:-8px;bottom:-8px;width:0;border-left:2px solid var(--sec)}
+.gx{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;color:var(--mute);font-size:13px;padding-top:4px}
+.gx div{position:relative;height:18px}
+.gx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:6px 0 16px}
+.key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:1px}
+.sev{margin:12px 0 8px;font-size:14px;--c1:var(--sec);--c2:color-mix(in srgb,var(--sec) 62%,var(--bg));--c3:color-mix(in srgb,var(--sec) 32%,var(--bg));--c4:color-mix(in srgb,var(--sec) 14%,var(--bg))}
+.sv{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.sv .bar{display:flex;height:16px}
+.sv .bar i{display:block;height:100%;border-right:1px solid var(--bg)}
+.sv em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 32px;font-size:15px}
+.cols ul{margin:0 0 12px;padding-left:18px}
+.src{font:14px/1.5 Inter,system-ui,sans-serif;padding-left:22px;margin:6px 0 0}
+.src li{margin-bottom:5px;overflow-wrap:anywhere}
+.back{font:14px Inter,system-ui,sans-serif;padding-block:16px 0}
+.back a{color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.figs div+div{border-left:0;padding-left:0}.figs div{border-bottom:1px solid var(--rule)}.sv{grid-template-columns:minmax(0,1fr) auto}.sv .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<nav class="band back"><a href="https://adrien-chinour.github.io/veille/">Toutes les veilles</a></nav>
+<header class="band"><div class="wrap">
+  <p class="meta"><b>Veille</b> Symfony, de janvier à décembre 2026. Rédigée le 1er décembre 2026.</p>
+  <h1>Deux versions mineures et 121 avis de sécurité : l'année 2026 de Symfony</h1>
+  <p class="lede">Symfony 8.1 sort en mai avec un composant d'interfaces terminal, Symfony 8.2 en novembre avec OpenID Connect, l'outbox Messenger et deux nouveaux composants. Dans le même temps, Symfony, Twig et Symfony UX publient 121 avis de sécurité, concentrés sur mai et novembre.</p>
+  <div class="fig" id="tl" role="img" aria-label="Frise de janvier à décembre 2026 : versions de Symfony, écosystème et avis de sécurité"></div>
+  <p class="cap">En haut, les bêtas et les versions mineures. Au milieu, l'écosystème. En rouge, les vagues d'avis de sécurité de symfony/symfony ; la hauteur du trait suit le nombre d'avis publiés ce jour-là.<sup><a href="#s5">5</a>,<a href="#s14">14</a></sup></p>
+  <div class="figs">
+    <div><b>8.2.0</b><span>dernière version, 28 nov. 2026<sup><a href="#s7">7</a></sup></span></div>
+    <div class="s"><b>121</b><span>avis de sécurité : 77 Symfony, 29 Twig, 15 UX<sup><a href="#s14">14</a>,<a href="#s16">16</a>,<a href="#s17">17</a></sup></span></div>
+    <div><b>68</b><span>billets « New in Symfony 8.2 », contre 25 pour 8.1<sup><a href="#s9">9</a>,<a href="#s22">22</a></sup></span></div>
+    <div><b>88</b><span>tags de release de symfony/symfony en 2026<sup><a href="#s5">5</a></sup></span></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Ce qu'il faut faire sur un projet existant</h2>
+    <ul class="do">
+      <li>Monter sur les correctifs du 27 novembre : 7.4.25, 6.4.52 ou 5.4.58 ; sur 8.x, 8.1.13 ou 8.2.0. La vague du 25 novembre compte 23 avis.<sup><a href="#s5">5</a>,<a href="#s14">14</a></sup></li>
+      <li>Passer Twig en 3.31.1 au moins : deux failles critiques d'exécution de code ont été corrigées en mai, d'autres avis ont suivi en novembre.<sup><a href="#s16">16</a></sup></li>
+      <li>Quitter Symfony 8.0, en fin de vie depuis juillet 2026, pour 8.2 (PHP 8.4 requis).<sup><a href="#s1">1</a></sup></li>
+      <li>Préparer la migration de 6.4 vers 7.4 LTS : 6.4 ne reçoit plus de correctifs de bugs depuis novembre 2026, seulement la sécurité jusqu'en novembre 2027.<sup><a href="#s1">1</a></sup></li>
+    </ul>
+  </div>
+  <aside class="note s"><b>Des correctifs à refaire</b>Plusieurs avis de novembre corrigent des correctifs incomplets ou des régressions d'avis antérieurs, comme CVE-2026-45065 et CVE-2026-48761.<sup><a href="#s14">14</a>,<a href="#s15">15</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>7.4 LTS porte la stabilité jusqu'en 2029</h2>
+    <p>Une version mineure est maintenue environ huit mois ; une LTS reçoit trois ans de correctifs de bugs et quatre de sécurité. Le trait rouge marque le 1er décembre 2026 ; les fins de support sont données au mois.<sup><a href="#s1">1</a></sup></p>
+    <div class="gantt" id="gantt"></div>
+    <div class="key"><span><i style="background:var(--acc)"></i>Bugs et sécurité</span><span><i style="background:var(--soft)"></i>Sécurité seule</span></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Version</th><th>PHP minimal</th><th>Fin de support</th></tr></thead>
+      <tbody>
+        <tr><td class="n">8.2</td><td class="n">8.4</td><td>juillet 2027</td></tr>
+        <tr><td class="n">8.1</td><td class="n">8.4</td><td>janvier 2027</td></tr>
+        <tr><td class="n">7.4 LTS</td><td class="n">8.2</td><td>bugs nov. 2028, sécurité nov. 2029</td></tr>
+        <tr><td class="n">6.4 LTS</td><td class="n">8.1</td><td>sécurité nov. 2027</td></tr>
+        <tr><td class="n">5.4 LTS</td><td class="n">7.2.5</td><td>sécurité févr. 2029</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <aside class="note"><b>Point de départ</b>Symfony 7.4 LTS et 8.0 sont sortis le 27 novembre 2025. 7.4 a déprécié la configuration XML et ajouté les formulaires multi-étapes ; 8.0 exige PHP 8.4.<sup><a href="#s19">19</a>,<a href="#s20">20</a>,<a href="#s21">21</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>8.1 ouvre Symfony au terminal et aux applications sans HTTP</h2>
+    <p>Sortie le 29 mai, 8.1 compte 24 nouveautés dans la liste officielle.<sup><a href="#s3">3</a>,<a href="#s4">4</a></sup> Le nouveau composant <b>Tui</b> construit des interfaces terminal plein écran interactives. Une application peut se passer de HttpKernel, les commandes console se regroupent par méthode, et le composant <b>Deep Cloner</b> fait son entrée.</p>
+    <p>Côté contrôleurs, les attributs <code>#[Serialize]</code> et <code>RateLimit</code> s'ajoutent. HttpClient gagne les connexions cURL persistantes, un handler Guzzle et une liste blanche contre le SSRF ; Messenger, la récupération par lots et les priorités AMQP. Le support de FrankenPHP progresse.<sup><a href="#s4">4</a></sup></p>
+    <p>Dépréciés : <code>Bundle::registerCommands()</code>, l'option <code>erase_credentials</code>, l'écriture directe des propriétés publiques de <code>Request</code> et <code>Response</code>, les alias d'autowiring nommés sans <code>#[Target]</code>.<sup><a href="#s2">2</a></sup></p>
+  </div>
+  <aside class="note"><b>Mécènes</b>Mailtrap, TYPO3, Les-Tilleuls.coop et Shopware ont financé 8.1.<sup><a href="#s3">3</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>8.2 refond la sécurité et la messagerie</h2>
+    <p>Sortie le 28 novembre, 8.2 ajoute deux composants, <b>KeyManagement</b> et <b>JsonSchema</b>.<sup><a href="#s7">7</a>,<a href="#s8">8</a></sup></p>
+    <div class="cols">
+      <div><h3>Security</h3><ul><li>Connexion OpenID Connect et « sudo mode »</li><li>DPoP, PKCE, <code>IS_AUTHENTICATED_RECENTLY</code></li><li>Impersonation en POST avec CSRF</li></ul></div>
+      <div><h3>Messenger</h3><ul><li>Outbox, inbox, claim check, transports signés</li><li><code>BatchDispatcher</code> : 2 500 messages vers Redis en 67 ms au lieu de 1 038 ms, en test local</li><li>Transports MongoDB et AMPHP SQL</li></ul></div>
+      <div><h3>Doctrine</h3><ul><li>Colonnes chiffrées</li><li>Découverte automatique des entités</li><li>Contrainte <code>EntityExists</code></li></ul></div>
+      <div><h3>Et aussi</h3><ul><li>Formulaires par attributs (<code>#[AsFormType]</code>)</li><li>Sous-commandes console, attribut <code>#[Lock]</code></li><li>Page d'exception redessinée</li></ul></div>
+    </div>
+    <p>Dépréciés : les middlewares Doctrine historiques, le rendu de fragments hinclude, les règles <code>access_control</code> à plusieurs attributs et <code>UriSigner::sign()</code> sans expiration, retirés en 9.0.<sup><a href="#s8">8</a>,<a href="#s10">10</a>,<a href="#s11">11</a>,<a href="#s13">13</a></sup></p>
+  </div>
+  <aside class="note"><b>Prochaines versions</b>8.3 est annoncée pour mai 2027. 8.4 LTS et 9.0 n'ont pas encore de date.<sup><a href="#s1">1</a>,<a href="#s12">12</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>La sécurité pèse surtout sur le cœur et Twig</h2>
+    <p>Les avis publiés sur GitHub en 2026, par dépôt et par sévérité.<sup><a href="#s14">14</a>,<a href="#s16">16</a>,<a href="#s17">17</a></sup></p>
+    <div class="sev" id="sev"></div>
+    <div class="key" id="sevkey"></div>
+    <p>Parmi les avis élevés de mai : désérialisation non authentifiée dans le listener <code>server:log</code>, usurpation d'identité via X509Authenticator, jetons OIDC acceptés sans <code>aud</code>, <code>iss</code> ni <code>exp</code>. En novembre, <code>DataUriNormalizer</code> permettait de lire n'importe quel fichier du serveur.<sup><a href="#s14">14</a></sup> Côté Twig, deux failles critiques permettaient d'injecter ou d'exécuter du code PHP depuis un template.<sup><a href="#s16">16</a></sup></p>
+  </div>
+  <aside class="note s"><b>Côté front</b>Deux avis du 24 novembre touchent <code>@symfony/stimulus-bridge</code> : exécution de code au moment du build.<sup><a href="#s15">15</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>L'écosystème change de version majeure</h2>
+    <p><b>Symfony UX 3.0</b> (13 avril) exige PHP 8.4 et Symfony 7.4, retire quatre paquets et remplace le CSRF des Live Components par une protection same-origin.<sup><a href="#s18">18</a></sup> Le 28 novembre, une RFC propose qu'UX 4.0 abandonne Stimulus et Hotwire pour un runtime TypeScript d'environ 3 Ko ; rien n'est décidé.<sup><a href="#s23">23</a></sup></p>
+    <p><b>Symfony AI</b> passe de 0.3 à 1.0.0-BETA1 le 26 octobre ; la promesse de compatibilité ne vaudra qu'à la 1.0 finale.<sup><a href="#s24">24</a>,<a href="#s25">25</a></sup> <b>API Platform 5.0</b> sort le 17 septembre et accepte Symfony 7.4 ou 8.<sup><a href="#s26">26</a></sup></p>
+  </div>
+  <aside class="note"><b>Conférences</b>SymfonyLive Paris (26-27 mars), Berlin (23-24 avril), SymfonyCon Varsovie (26-27 nov.). En 2027 : SymfonyOnline en janvier, Paris en mars, Cologne en mai, Rotterdam en décembre.<sup><a href="#s27">27</a>,<a href="#s28">28</a></sup></aside>
+</div></section>
+
+<section class="band"><div class="wrap sec">
+  <div>
+    <h2>Sources</h2>
+    <ol class="src">
+      <li id="s1"><a href="https://symfony.com/releases">Symfony Releases</a>, symfony.com</li>
+      <li id="s2"><a href="https://symfony.com/blog/symfony-8-1-0-beta1-released">Symfony 8.1.0-BETA1 released</a>, 6 mai 2026</li>
+      <li id="s3"><a href="https://symfony.com/blog/symfony-8-1-0-released">Symfony 8.1.0 released</a>, 29 mai 2026</li>
+      <li id="s4"><a href="https://symfony.com/blog/symfony-8-1-curated-new-features">Symfony 8.1 curated new features</a>, 29 mai 2026</li>
+      <li id="s5"><a href="https://github.com/symfony/symfony/releases">Releases symfony/symfony</a>, GitHub</li>
+      <li id="s6"><a href="https://github.com/symfony/symfony">composer.json des branches</a>, GitHub</li>
+      <li id="s7"><a href="https://symfony.com/blog/symfony-8-2-0-released">Symfony 8.2.0 released</a>, 28 nov. 2026</li>
+      <li id="s8"><a href="https://symfony.com/blog/symfony-8-2-0-beta1-released">Symfony 8.2.0-BETA1 released</a>, 4 nov. 2026</li>
+      <li id="s9"><a href="https://symfony.com/blog/category/living-on-the-edge/8.2">New in Symfony 8.2</a>, symfony.com</li>
+      <li id="s10"><a href="https://symfony.com/blog/new-in-symfony-8-2-security-improvements">New in Symfony 8.2: Security Improvements</a>, 25 nov. 2026</li>
+      <li id="s11"><a href="https://symfony.com/blog/new-in-symfony-8-2-messenger-improvements">New in Symfony 8.2: Messenger improvements</a>, 26 nov. 2026</li>
+      <li id="s12"><a href="https://symfony.com/roadmap">Symfony Roadmap</a>, symfony.com</li>
+      <li id="s13"><a href="https://symfony.com/blog/new-in-symfony-8-2-doctrine-improvements">New in Symfony 8.2: Doctrine improvements</a>, 28 nov. 2026</li>
+      <li id="s14"><a href="https://github.com/symfony/symfony/security/advisories">Security advisories symfony/symfony</a>, GitHub</li>
+      <li id="s15"><a href="https://symfony.com/blog/category/security-advisories">Security Advisories</a>, blog symfony.com</li>
+      <li id="s16"><a href="https://github.com/twigphp/Twig/security/advisories">Security advisories twigphp/Twig</a>, GitHub</li>
+      <li id="s17"><a href="https://github.com/symfony/ux/security/advisories">Security advisories symfony/ux</a>, GitHub</li>
+      <li id="s18"><a href="https://symfony.com/blog/symfony-ux-3-0-0-released">Symfony UX 3.0.0 Released</a>, 13 avr. 2026</li>
+      <li id="s19"><a href="https://symfony.com/blog/symfony-7-4-0-released">Symfony 7.4.0 released</a>, 27 nov. 2025</li>
+      <li id="s20"><a href="https://symfony.com/blog/symfony-8-0-0-released">Symfony 8.0.0 released</a>, 27 nov. 2025</li>
+      <li id="s21"><a href="https://symfony.com/blog/symfony-7-4-curated-new-features">Symfony 7.4 curated new features</a>, 25 nov. 2025</li>
+      <li id="s22"><a href="https://symfony.com/blog/category/living-on-the-edge/8.1">New in Symfony 8.1</a>, symfony.com</li>
+      <li id="s23"><a href="https://symfony.com/blog/symfony-ux-4-0-could-leave-stimulus-and-hotwire">Symfony UX 4.0 Could Leave Stimulus and Hotwire</a>, 28 nov. 2026</li>
+      <li id="s24"><a href="https://symfony.com/blog/symfony-ai-1-0-0-beta1-ai-and-mcp-hackathon">Symfony AI 1.0.0-BETA1</a>, 26 oct. 2026</li>
+      <li id="s25"><a href="https://github.com/symfony/ai/releases">Releases symfony/ai</a>, GitHub</li>
+      <li id="s26"><a href="https://github.com/api-platform/core/releases/tag/v5.0.0">API Platform 5.0.0</a>, 17 sept. 2026</li>
+      <li id="s27"><a href="https://symfony.com/blog/symfonylive-berlin-2026-discover-the-workshops">SymfonyLive Berlin 2026</a> et <a href="https://symfony.com/blog/symfonylive-paris-2026-tout-pour-preparer-votre-venue-sans-stress">SymfonyLive Paris 2026</a>, symfony.com</li>
+      <li id="s28"><a href="https://live.symfony.com/2026-warsaw-con/">SymfonyCon Warsaw 2026</a>, live.symfony.com</li>
+    </ol>
+  </div>
+</div></section>
+
+<script>
+{
+const EVENTS=[
+  {lane:0,d:"2026-05-06",t:"8.1 bêta",k:"p",b:1},
+  {lane:0,d:"2026-05-29",t:"8.1.0",k:"M"},
+  {lane:0,d:"2026-11-04",t:"8.2 bêta",k:"p",b:1},
+  {lane:0,d:"2026-11-28",t:"8.2.0",k:"M"},
+  {lane:1,d:"2026-03-26",t:"SymfonyLive Paris",k:"o",b:1},
+  {lane:1,d:"2026-04-13",t:"UX 3.0",k:"o"},
+  {lane:1,d:"2026-09-17",t:"API Platform 5",k:"o"},
+  {lane:1,d:"2026-10-26",t:"Symfony AI bêta",k:"o",b:1},
+  ...[["2026-01-28",1],["2026-05-20",23],["2026-05-27",6],["2026-10-15",3],["2026-11-04",21],["2026-11-25",23]].map(([d,n])=>({lane:2,d,n,k:"s"}))
+];
+const LANES=["Symfony","Écosystème","Sécurité"];
+const START=new Date("2026-01-01"),END=new Date("2026-12-01");
+const MONTHS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const BRANCHES=[
+  {v:"5.4",a:null,s:["2026-01-01","2029-02-28"]},
+  {v:"6.4",a:["2026-01-01","2026-11-30"],s:["2026-12-01","2027-11-30"]},
+  {v:"7.4",a:["2026-01-01","2028-11-30"],s:["2028-12-01","2029-11-30"]},
+  {v:"8.0",a:["2026-01-01","2026-07-31"],s:null},
+  {v:"8.1",a:["2026-05-29","2027-01-31"],s:null},
+  {v:"8.2",a:["2026-11-28","2027-07-31"],s:null}
+];
+const SEV=[
+  {l:"symfony/symfony",c:[0,22,41,14]},
+  {l:"Twig",c:[2,3,12,12]},
+  {l:"Symfony UX",c:[0,1,9,5]}
+];
+const SEVN=["Critique","Élevée","Moyenne","Faible"];
+const G0=new Date("2026-01-01"),G1=new Date("2030-01-01"),pc=d=>((new Date(d)-G0)/(G1-G0)*100).toFixed(2);
+const seg=(r,c)=>r?`<i class="${c}" style="left:${pc(r[0])}%;width:${(pc(r[1])-pc(r[0])).toFixed(2)}%"></i>`:"";
+document.getElementById("gantt").innerHTML=BRANCHES.map(b=>`<div class="gr"><b>${b.v}</b><div class="track">${seg(b.a,"a")}${seg(b.s,"s")}<span class="now" style="left:${pc("2026-12-01")}%"></span></div></div>`).join("")
+  +`<div class="gx"><span></span><div>${[2026,2027,2028,2029,2030].map(y=>`<span style="left:${pc(y+"-01-01")}%;${y==2026?"transform:none":y==2030?"transform:translateX(-100%)":""}">${y}</span>`).join("")}</div></div>`;
+const MAX=Math.max(...SEV.map(r=>r.c.reduce((a,b)=>a+b,0)));
+document.getElementById("sev").innerHTML=SEV.map(r=>{const t=r.c.reduce((a,b)=>a+b,0);return `<div class="sv"><span>${r.l}</span><span class="bar" style="width:${(t/MAX*100).toFixed(1)}%">${r.c.map((n,i)=>n?`<i style="width:${(n/t*100).toFixed(1)}%;background:var(--c${i+1})" title="${SEVN[i]} : ${n}"></i>`:"").join("")}</span><em>${t}</em></div>`}).join("");
+document.getElementById("sevkey").innerHTML=SEVN.map((n,i)=>`<span><i style="background:var(--c${i+1})"></i>${n}</span>`).join("");
+const s=document.getElementById("tl");
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<620,L=narrow?84:104,R=narrow?14:28,T=34,B=34;
+  const x=d=>L+(new Date(d)-START)/(END-START)*(W-L-R);
+  const lh=(H-T-B)/3,y=i=>T+lh*i+lh/2;
+  let o="";
+  LANES.forEach((n,i)=>{o+=`<line x1="${L}" x2="${W-R}" y1="${y(i)}" y2="${y(i)}" stroke="var(--rule)" stroke-width="${i==2?8:2}" stroke-linecap="round"/><text x="0" y="${y(i)+5}" fill="${i==2?"var(--sec)":"var(--ink)"}" font-weight="600">${n}</text>`;});
+  MONTHS.forEach((m,i)=>{if(narrow&&i%3)return;const xx=x(new Date(2026,i,1));o+=`<line x1="${xx}" x2="${xx}" y1="${T-6}" y2="${H-B+4}" stroke="var(--rule)"/><text x="${xx}" y="${H-10}" fill="var(--mute)" text-anchor="middle">${m}</text>`;});
+  EVENTS.forEach(e=>{
+    const xx=x(e.d),yy=y(e.lane),c=e.lane==0?"var(--acc)":"var(--ink)";
+    if(e.k=="s"){const h=Math.min(lh-12,8+e.n*2);o+=`<rect x="${xx-2.5}" y="${yy-h/2}" width="5" height="${h}" rx="1" fill="var(--sec)"><title>${e.n} avis, ${e.d}</title></rect>`;return;}
+    if(e.k=="o")o+=`<rect x="${xx-6}" y="${yy-6}" width="12" height="12" transform="rotate(45 ${xx} ${yy})" fill="${c}"/>`;
+    else o+=`<circle cx="${xx}" cy="${yy}" r="${e.k=="M"?8:5}" fill="${e.k=="M"?c:"var(--bg)"}" stroke="${c}" stroke-width="2"/>`;
+    if(narrow&&e.k!="M")return;
+    const ty=e.b?yy+26:yy-15,anchor=xx>W-R-60?"end":xx<L+40?"start":"middle";
+    o+=`<text x="${xx}" y="${ty}" text-anchor="${anchor}" fill="${c}" font-weight="${e.k=="M"?600:400}">${e.t}</text>`;
+  });
+  const a=x("2026-05-20"),ay=y(2);
+  if(!narrow)o+=`<line x1="${a-5}" y1="${ay+10}" x2="${a-20}" y2="${ay+24}" stroke="var(--sec)"/><text x="${a-24}" y="${ay+29}" fill="var(--sec)" text-anchor="end">23 avis le 20 mai</text>`;
+  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" font-family="Inter,system-ui,sans-serif">${o}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
